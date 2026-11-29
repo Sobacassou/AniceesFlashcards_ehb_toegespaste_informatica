@@ -18,8 +18,6 @@ const kaarten_IT_deel2_les4 = [
   { v: "Geef drie voorbeelden van apparaten die een verschillende bussnelheid nodig hebben.", a: "Keyboard, CPU en grafische kaart.", o: "Wat zijn bussen?" },
   { v: "Welk van die drie heeft het minst data nodig?", a: "Het keyboard (toetsenbord).", o: "Wat zijn bussen?",
     uitleg: "Achtergrond (wordt niet gevraagd): Vergelijk een bus met het verkeer. Een bus is een weg: een toetsenbord heeft genoeg aan een rustig straatje, een grafische kaart heeft een snelweg nodig." },
-  { v: "Uit welke vijf delen bestaat het hoofdstuk Chipsets en bussen?", a: "1. Bussen\n2. Uitbreidingsbussen en PCI Express\n3. Opslaginterfaces\n4. Chipsets\n5. Moederbord en voeding", o: "Wat zijn bussen?",
-    uitleg: "Het hoofdstuk gaat over hoe de onderdelen van een computer gegevens uitwisselen.\n- Bussen: de verbindingen waarlangs de gegevens gaan.\n- Uitbreidingsbussen en PCI Express: de bus waarin je extra kaarten steekt, bv. een grafische kaart.\n- Opslaginterfaces: hoe schijven (HDD en SSD) aangesloten worden: PATA, SATA, SAS, M.2, U.2.\n- Chipsets: de chip die regelt welke gegevens waarheen gaan.\n- Moederbord en voeding: de printplaat waarop alles zit, en de voeding die alles van stroom voorziet." },
 
   // ===== Twee soorten bussen (slide 4) =====
   { v: "Welke 2 belangrijke bussen heeft een computer meestal?", a: "De systeembus en de uitbreidingsbus.", o: "Twee soorten bussen",
@@ -371,7 +369,6 @@ const kaarten_IT_deel2_les4 = [
   { v: "Welk soort kabel gebruikt PATA?", a: "Een brede (platte) lintkabel.", o: "Opslaginterfaces: ATA en PATA" },
   { v: "Waarom is de PATA-kabel zo breed?", a: "Omdat PATA parallel werkt: veel bits tegelijk, elk over een eigen draad, dus veel draden nodig.", o: "Opslaginterfaces: ATA en PATA" },
   { v: "Wat is de maximale snelheid van PATA?", a: "133 MB/s.", o: "Opslaginterfaces: ATA en PATA" },
-  { v: "Hoe heet de snelste versie van PATA?", a: "Ultra DMA 6.", o: "Opslaginterfaces: ATA en PATA" },
   { v: "Door wat werd PATA vervangen?", a: "Door SATA.", o: "Opslaginterfaces: ATA en PATA" },
   { v: "Waarom werd PATA vervangen door een seriële interface?", a: "Seriële verbindingen hebben geen last van skew en kunnen dus sneller werken.", o: "Opslaginterfaces: ATA en PATA" },
   { v: "Welke opslaginterface zie je op deze foto's en wat valt op aan de kabel?", a: "PATA (Parallel ATA, ook IDE genoemd): een brede (platte) lintkabel met veel draden.", o: "Opslaginterfaces: ATA en PATA", img: "afbeeldingen/ITdeel2les4_chipsets/l4_s22_pata.jpg",

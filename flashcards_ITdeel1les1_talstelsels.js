@@ -57,8 +57,6 @@ const kaarten_IT_deel1_les1 = [
   { v: "Vul de rij 'Waarde in decimaal' (vak 1) aan voor de posities 1 tot -8.", a: "1 | 0,5 | 0,25 | 0,125 | 0,06 | 0,03 | 0,02 | 0,01 | 0\n(exact: 1 | 0,5 | 0,25 | 0,125 | 0,0625 | 0,03125 | 0,015625 | 0,0078125 | 0,00390625)", o: "Conversietabel na de komma, positie -8 tot 1", img: "afbeeldingen/ITdeel1les1_talstelsels/i1_s10_tabel_komma_vraag.png", imgAntwoord: "afbeeldingen/ITdeel1les1_talstelsels/i1_s10_tabel_komma.png",
     uitleg: "Na de komma wordt elke positie de HELFT van de vorige: 2⁻¹ = 1/2 = 0,5, 2⁻² = 1/4 = 0,25, 2⁻³ = 1/8 = 0,125 … De tabel in de cursus rondt af op 2 cijfers na de komma, daarom staat er bij -8 zelfs 0. De komma staat tussen positie 1 en positie -1." },
   // ===== Samengestelde conversietabel, positie -8 tot 16 =====
-  { v: "Hoe ziet de samengestelde conversietabel eruit?", a: "Posities 16 tot 1 (32768 tot 1) vóór de komma en -1 tot -8 (0,5 tot 0) ná de komma.", o: "Samengestelde conversietabel, positie -8 tot 16",
-    uitleg: "Let op: hier staat 2^-3 afgerond als 0,13 (exact 0,125). Achtergrond bij deze slide: Dit is de tabel die je bij oefeningen gebruikt. Je kreeg ook een apart document 'Conversietabellen' met een hexadecimale en een binaire tabel." },
   // ===== Oefeningen omzetten =====
   { v: "Hoe zet je binair om naar decimaal met de conversietabel?", a: "Met dezelfde conversietabel: zet de bits onder de posities (rechts beginnen bij positie 1) en tel de waarden op waar een 1 staat.", o: "Oefeningen omzetten",
     uitleg: "Bv. 101 = 4 + 0 + 1 = 5. Achtergrond bij deze slide: Alle oplossingen zijn nagerekend met de computer en kloppen." },

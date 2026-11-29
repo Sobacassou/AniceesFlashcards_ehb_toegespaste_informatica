@@ -575,6 +575,7 @@ function vinkAlles(aan) {
 /* ===== Favorieten: een ster rechtsboven op de kaart ===== */
 // hoeveel favorieten er zijn in de aangevinkte hoofdstukken (weggegooide kaarten niet meegeteld)
 function telFavorieten() {
+  telExamen();
   const el = document.getElementById("favAantal");
   if (!el || !huidigVak) return;
   let n = 0;
@@ -582,6 +583,21 @@ function telFavorieten() {
     for (const k of vakken[huidigVak][h] || []) {
       const id = kaartId(huidigVak, h, k);
       if (favorieten.has(id) && !verborgen.has(id)) n++;
+    }
+  el.textContent = `(${n})`;
+}
+// hoeveel examenvragen (roze kaarten) er in de aangevinkte hoofdstukken zitten; de keuze enkel tonen bij een vak met examenvragen (Anicée)
+function telExamen() {
+  const el = document.getElementById("exAantal"), optie = document.getElementById("examenOptie");
+  if (!el || !optie || !huidigVak) return;
+  const heeft = Object.values(vakken[huidigVak]).some(lijst => (lijst || []).some(k => k.examen === true));
+  optie.style.display = heeft ? "" : "none";
+  if (!heeft && optie.querySelector("input").checked)   // ander vak zonder examenvragen: terug naar "Alle kaarten"
+    document.querySelectorAll('input[name="oefKeuze"]').forEach(x => { x.checked = (x.value === "alles"); });
+  let n = 0;
+  for (const h of aangevinkteHoofdstukken())
+    for (const k of vakken[huidigVak][h] || []) {
+      if (k.examen === true && !verborgen.has(kaartId(huidigVak, h, k))) n++;
     }
   el.textContent = `(${n})`;
 }
@@ -915,7 +931,8 @@ function startOefenen(kaarten) {
     // oefenkaarten: alles, enkel oefenkaarten of zonder oefenkaarten
     const oefKeuze = (document.querySelector('input[name="oefKeuze"]:checked') || {}).value || "alles";
     if (oefKeuze === "enkel") kaarten = kaarten.filter(k => k.oefening === true);
-    if (kaarten.length === 0) { melding(oefKeuze === "enkel" ? "Er zijn geen oefeningen in deze hoofdstukken." : "Er zijn geen kaarten van die soort in deze hoofdstukken."); return; }
+    if (oefKeuze === "examen") kaarten = kaarten.filter(k => k.examen === true);
+    if (kaarten.length === 0) { melding(oefKeuze === "enkel" ? "Er zijn geen oefeningen in deze hoofdstukken." : oefKeuze === "examen" ? "Er zijn geen examenvragen in deze hoofdstukken." : "Er zijn geen kaarten van die soort in deze hoofdstukken."); return; }
   }
   stapel = [...kaarten];
   const geschud = document.getElementById("schudden").checked;

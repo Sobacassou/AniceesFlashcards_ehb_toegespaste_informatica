@@ -20,8 +20,6 @@ const kaarten_IT_deel1_les3 = [
     uitleg: "S = A ⊕ B (XOR) en C = A.B (AND). Vergelijk de kolommen van de waarheidstabel: S is 1 als A en B verschillen." },
   { v: "Juist of fout? Bij een full adder is Cn = 1 als minstens twee van de drie ingangen 1 zijn.", a: "JUIST", o: "Halve opteller: ingangen en uitgangen",
     uitleg: "Dat is de vereenvoudigde vorm Cn = A.B + A.Cn-1 + B.Cn-1. Twee enen = 10 binair, drie enen = 11: in beide gevallen gaat er een 1 over." },
-  { v: "Juist of fout? Je moet de schakelingen van aftrekkers kunnen tekenen.", a: "FOUT", o: "Halve opteller: ingangen en uitgangen",
-    uitleg: "Aftrekkers moet je niet kennen. Onthoud enkel dat ze op precies dezelfde manier uit poorten zijn opgebouwd (verschil en leenbit, in plaats van som en carry)." },
   { v: "Juist of fout? Bij een logische bewerking is 1+1 = 10.", a: "FOUT", o: "Halve opteller: ingangen en uitgangen",
     uitleg: "Logisch (OR) is 1+1 = 1. REKENKUNDIG (optellen) is 1+1 = 10: daarom heeft een opteller twee uitgangen, S en C." },
   // ===== Halve opteller: waarheidstabel en schakeling =====
@@ -29,8 +27,6 @@ const kaarten_IT_deel1_les3 = [
     uitleg: "Laatste rij: 1 + 1 = 10 → S = 0, C = 1. Uit je eigen nota's: Uit je vragenlijst ('maak waarheidstabel halve opteller'). Achtergrond bij deze slide: Vergelijk de kolommen: S is 1 als A en B verschillen (dat is XOR), C is 1 alleen als beide 1 zijn (dat is AND)." },
   { v: "Welke schakeling is een halve opteller eigenlijk?", a: "Een XOR-poort voor de sombit (S = A ⊕ B) en een AND-poort voor de carrybit (C = A.B).", o: "Halve opteller: waarheidstabel en schakeling",
     uitleg: "De kolom S is de XOR-tabel, de kolom C de AND-tabel. Uit je eigen nota's: Uit je vragenlijst." },
-  { v: "Teken (beschrijf) een halve opteller.", a: "A en B gaan allebei naar een XOR-poort (uitgang S) én naar een AND-poort (uitgang C).", o: "Halve opteller: waarheidstabel en schakeling",
-    uitleg: "In een blokschema: rechthoek HA met ingangen A, B en uitgangen S, C. Uit je eigen nota's: Uit je vragenlijst ('teken een halve opteller')." },
   { v: "Welke poorten zijn 1 en 2 in deze halve opteller?", a: "1. XOR-poort → sombit S\n2. AND-poort → carrybit C (overdracht)", o: "Halve opteller: waarheidstabel en schakeling", img: "afbeeldingen/ITdeel1les3_rekenschakelingen/i3_s05_ha_xor_and_vraag.png", imgAntwoord: "afbeeldingen/ITdeel1les3_rekenschakelingen/i3_s05_ha_xor_and.png",
     uitleg: "Vergelijk de waarheidstabel: S is 1 als A en B verschillen (= XOR), C is enkel 1 als beide 1 zijn (= AND). A en B gaan dus allebei naar beide poorten." },
   // ===== Halve opteller met enkel NAND-poorten =====

@@ -304,13 +304,9 @@ const kaarten_IT_deel2_les2 = [
   { v: "Wat zijn de toegangstijd, typische grootte en technologie van een SSD?", a: "Rond 0,1 ms = 100 000 ns – 0,5 tot 4 TB – flash", o: "Hiërarchie in cijfers",
     uitleg: "ms = milliseconde = een duizendste van een seconde = 1 000 000 ns. Flash is het geheugentype van een SSD (bestendig)." },
   // -- extra info, niet uit de cursus --
-  { v: "Hoeveel keer trager is een SSD (0,1 ms) dan het werkgeheugen (100 ns)?", a: "Ongeveer 1000 keer (100 000 ns / 100 ns). En een harde schijf is nog eens ongeveer 50 keer trager dan een SSD.", o: "Hiërarchie in cijfers", extra: true,
-    uitleg: "" },
   { v: "Wat zijn de toegangstijd, typische grootte en technologie van een harde schijf?", a: "5 tot 10 ms = 5 000 000 ns – tot meer dan 20 TB – magnetisch", o: "Hiërarchie in cijfers",
     uitleg: "Magnetisch = de data wordt bewaard op draaiende magnetische schijven. Die draaiende onderdelen maken het zo traag (cyclische toegang)." },
   // -- extra info, niet uit de cursus --
-  { v: "Stel dat L1 1 seconde duurt: hoe lang duren het werkgeheugen, een SSD en een harde schijf dan?", a: "Werkgeheugen 50 tot 100 seconden, SSD ongeveer 28 uur, harde schijf ongeveer 58 dagen. Zo voel je het verschil: 100 000 s ≈ 28 uur, 5 000 000 s ≈ 58 dagen. Daarom is het zo belangrijk dat gegevens in de cache of het werkgeheugen staan.", o: "Hiërarchie in cijfers", extra: true,
-    uitleg: "" },
   { v: "Hoeveel ns is 1 ms?", a: "1 000 000 ns.", o: "Hiërarchie in cijfers",
     uitleg: "Milli = duizendste, nano = miljardste. Een miljardste is een miljoen keer kleiner dan een duizendste." },
   { v: "Welke technologie gebruiken de caches, en welke het werkgeheugen?", a: "Caches: SRAM.\nWerkgeheugen: DRAM.", o: "Hiërarchie in cijfers",
@@ -361,8 +357,6 @@ const kaarten_IT_deel2_les2 = [
   { v: "Tot hoeveel GHz gaan huidige processoren, en wat betekent dat?", a: "Tot ongeveer 6 GHz = 6 miljard klokcycli per seconde!", o: "Werkgeheugen",
     uitleg: "Hoe hoger de frequentie, hoe meer bewerkingen per seconde (bij een gelijke werking)." },
   // -- extra info, niet uit de cursus --
-  { v: "Hoe lang duurt één kloktik bij 6 GHz?", a: "Ongeveer 0,17 ns. 1 seconde / 6 miljard = 0,000 000 000 17 s = 0,17 ns.", o: "Werkgeheugen", extra: true,
-    uitleg: "" },
   { v: "Waarom is cache zo belangrijk bij een processor van 6 GHz?", a: "In de tijd van één werkgeheugentoegang (50 tot 100 ns) passeren honderden kloktikken. 100 ns / 0,17 ns ≈ 600 tikken. Zonder cache zou de processor bij elke werkgeheugentoegang honderden tikken nietsdoend wachten.", o: "Werkgeheugen", extra: true,
     uitleg: "" },
 
@@ -385,8 +379,6 @@ const kaarten_IT_deel2_les2 = [
   { v: "Wat betekent 'statisch' bij SRAM?", a: "De waarde blijft vanzelf staan zolang er stroom is.", o: "SRAM en DRAM",
     uitleg: "Statisch = stilstaand, onveranderlijk. Er moet niets aan gedaan worden om de waarde te behouden." },
   // -- extra info, niet uit de cursus --
-  { v: "Geef een vergelijking om SRAM en DRAM te onthouden.", a: "SRAM = een lichtschakelaar die aan blijft staan.; DRAM = een emmer met een klein lek die je regelmatig moet bijvullen. Volle emmer = 1, lege emmer = 0. Omdat het water weglekt, moet je de volle emmers bijvullen voor ze te leeg zijn om nog als 'vol' herkend te worden. Dat bijvullen is de refresh.", o: "SRAM en DRAM", extra: true,
-    uitleg: "" },
   { v: "Wat betekent 'dynamisch' bij DRAM?", a: "De waarde moet voortdurend ververst worden, omdat de lading weglekt.", o: "SRAM en DRAM",
     uitleg: "Dynamisch = in beweging: er gebeurt voortdurend iets (verversen) om de waarde te bewaren." },
 
@@ -405,18 +397,6 @@ const kaarten_IT_deel2_les2 = [
   { v: "Uit hoeveel transistoren bestaat een SRAM-cel meestal?", a: "6 (M1 tot M6).", o: "SRAM",
     img: "afbeeldingen/ITdeel2les2_werkgeheugen/l2_s24_sram_cel_vraag.jpg", imgAntwoord: "afbeeldingen/ITdeel2les2_werkgeheugen/l2_s24_sram_cel.jpg", uitleg: "Ter vergelijking: een DRAM-cel heeft maar 1 transistor en 1 condensator. (Schema: Wikipedia, Random-access memory.)" },
   // -- extra info, niet uit de cursus --
-  { v: "Wat doen M1 tot M4 in dit schema?", a: "Ze houden de bit vast. Ze vormen twee omkeerders (inverters) die elkaar in stand houden: de uitgang van de ene stuurt de andere. Zo blijft de cel vastzitten in 0 of 1. Zo'n schakeling heet een flipflop of latch.", o: "SRAM", extra: true,
-    img: "afbeeldingen/ITdeel2les2_werkgeheugen/l2_s24_sram_cel.jpg", uitleg: "" },
-  { v: "Wat doen M5 en M6 in dit schema?", a: "Het zijn toegangstransistoren: ze verbinden de cel met de bit lines om te lezen en te schrijven. Ze werken als deurtjes: alleen als de Word Line ze opent, kan de waarde gelezen of overschreven worden.", o: "SRAM", extra: true,
-    img: "afbeeldingen/ITdeel2les2_werkgeheugen/l2_s24_sram_cel.jpg", uitleg: "" },
-  { v: "Wat is de taak van de Word Line (WL) in dit schema?", a: "Ze kiest welke cel aangesproken wordt. Is de WL actief, dan gaan M5 en M6 open en is de cel verbonden met de bit lines.", o: "SRAM", extra: true,
-    img: "afbeeldingen/ITdeel2les2_werkgeheugen/l2_s24_sram_cel.jpg", uitleg: "" },
-  { v: "Wat is de taak van de Bit Lines in dit schema?", a: "Ze lezen of schrijven de waarde van de cel. Via de bit lines gaat de waarde de cel in (schrijven) of uit (lezen).", o: "SRAM", extra: true,
-    img: "afbeeldingen/ITdeel2les2_werkgeheugen/l2_s24_sram_cel.jpg", uitleg: "" },
-  { v: "Waarom zijn er in dit schema twee bit lines (BL en de inverse)?", a: "Ze dragen samen de waarde: de ene is steeds het omgekeerde van de andere. Door het verschil tussen beide te meten, kan de waarde betrouwbaarder en sneller gelezen worden.", o: "SRAM", extra: true,
-    img: "afbeeldingen/ITdeel2les2_werkgeheugen/l2_s24_sram_cel.jpg", uitleg: "" },
-  { v: "Wat is VDD in dit schema?", a: "De voedingsspanning. Zonder VDD valt de cel stil en is de bit weg: daarom is SRAM vluchtig.", o: "SRAM", extra: true,
-    img: "afbeeldingen/ITdeel2les2_werkgeheugen/l2_s24_sram_cel.jpg", uitleg: "" },
   { v: "Waarom is SRAM groot en duur?", a: "Er zijn veel componenten per bit nodig: 6 transistoren per cel. Meer transistoren = meer plaats op de chip = duurder per bit.", o: "SRAM", extra: true,
     uitleg: "" },
   { v: "Waarom is SRAM razendsnel?", a: "De waarde houdt zichzelf vast: geen refresh nodig en lezen is niet-destructief. Er moet nooit gewacht worden op een refresh, en na het lezen moet er niets hersteld worden.", o: "SRAM", extra: true,
@@ -424,8 +404,6 @@ const kaarten_IT_deel2_les2 = [
   { v: "Waar zit SRAM in een computer?", a: "Als cachegeheugen in de processor zelf.", o: "SRAM",
     uitleg: "In niveaus: L1 (kleinst en snelst), L2 (groter, iets trager) en L3 (grootst, gedeeld door de kernen)." },
   // -- extra info, niet uit de cursus --
-  { v: "Wat is een flipflop of latch?", a: "Een schakeling die vastzit in toestand 0 of 1 en die zelf vasthoudt. In een SRAM-cel bestaat ze uit twee omkeerders die elkaar in stand houden. Dit komt ook terug bij de logische schakelingen (extra context).", o: "SRAM", extra: true,
-    uitleg: "" },
   { v: "Welke niveaus van cache (allemaal SRAM) bestaan er?", a: "L1: kleinst en snelst\nL2: groter, iets trager\nL3: grootst, gedeeld door de kernen", o: "SRAM",
     uitleg: "L1 en L2 zijn per kern, L3 is gedeeld. Alle drie zijn ze gemaakt van SRAM." },
   { v: "Waarom is cachegeheugen klein?", a: "Omdat SRAM duur is en veel plaats inneemt.", o: "SRAM",
@@ -576,8 +554,6 @@ const kaarten_IT_deel2_les2 = [
   { v: "Wat is de formule voor bandbreedte?", a: "Bandbreedte = breedte van de bus × aantal transfers per seconde.", o: "Bandbreedte",
     uitleg: "Busbreedte in bytes (8) maal het aantal MT/s geeft MB/s." },
   // -- extra info, niet uit de cursus --
-  { v: "Geef een vergelijking voor bandbreedte.", a: "Een snelweg: busbreedte = aantal rijstroken, transfers per seconde = hoe vaak er een golf auto's vertrekt, bandbreedte = auto's per seconde. Meer rijstroken of vaker vertrekken: allebei verhogen ze het totaal.", o: "Bandbreedte", extra: true,
-    uitleg: "" },
   { v: "Hoe breed is de geheugenbus, en hoeveel bytes per transfer is dat?", a: "64 bits = 8 bytes per transfer.", o: "Bandbreedte",
     uitleg: "64 bits / 8 bits per byte = 8 bytes. Dat is de '8 bytes' in elke berekening." },
   { v: "Waar vind je het aantal MT/s van een geheugenmodule?", a: "In de naam: bij DDR4-3200 is dat 3200 MT/s.", o: "Bandbreedte",
@@ -622,8 +598,6 @@ const kaarten_IT_deel2_les2 = [
   { v: "Wat is dual channel wel?", a: "Twee geheugenkanalen op het moederbord die tegelijk aangesproken worden.", o: "Dual channel",
     uitleg: "Het moederbord heeft twee aparte verbindingen naar het geheugen, en de processor kan die tegelijk gebruiken. Er bestaan ook triple en quad channel." },
   // -- extra info, niet uit de cursus --
-  { v: "Leg met een snelweg uit wat dual channel wel en niet verbetert.", a: "Van 1 naar 2 rijstroken: dubbel zoveel auto's per uur (doorvoer), maar jouw rit duurt niet korter (vertraging). Extra rijstroken helpen enkel als er veel verkeer is.", o: "Dual channel", extra: true,
-    uitleg: "" },
   { v: "Waar bevinden de geheugenkanalen zich bij dual channel?", a: "Op het moederbord.", o: "Dual channel",
     uitleg: "In het blokschema van H1 zag je al drie DDR3-kanalen aan de Core i7: dat was triple channel." },
   { v: "Welke varianten van dual channel bestaan er nog?", n: 2, a: "Triple channel (3 kanalen) en quad channel (4 kanalen).", o: "Dual channel",
@@ -637,8 +611,6 @@ const kaarten_IT_deel2_les2 = [
   { v: "Bereken de bandbreedte van DDR4-3200 in single en in dual channel.", a: "Single: 8 × 3200 = 25,6 GB/s.; Dual: 16 × 3200 = 51,2 GB/s. In dual channel worden er 16 bytes per transfer verplaatst in plaats van 8.", o: "Dual channel", extra: true,
     uitleg: "" },
   { v: "Wat is vertraging (latency)?", a: "De tijd tussen de vraag van de processor en het moment dat het eerste stukje data aankomt. Het geheugen moet de juiste plaats eerst opzoeken, en dat kost tijd.", o: "Dual channel", extra: true,
-    uitleg: "" },
-  { v: "Wat is doorvoer (bandbreedte)?", a: "Hoeveel data er per seconde doorstroomt zodra het eenmaal loopt. Vergelijk met een waterleiding: latency = hoe lang voor het water uit de kraan komt, doorvoer = hoeveel liter per minuut eruit stroomt.", o: "Dual channel", extra: true,
     uitleg: "" },
   { v: "Waarom helpt dual channel weinig bij programma's die kleine stukjes data op verschillende plaatsen opvragen?", a: "Dan gaat de meeste tijd naar het opzoeken (vertraging), en dat verandert niet. Het doorsturen zelf is zo voorbij, dus een bredere bus helpt nauwelijks.", o: "Dual channel", extra: true,
     uitleg: "" },
@@ -659,8 +631,6 @@ const kaarten_IT_deel2_les2 = [
   { v: "Hoeveel bytes per transfer worden er verplaatst bij dual channel?", a: "16 bytes (128 bits / 8). Dubbel zoveel als single channel (8 bytes).", o: "Dual channel", extra: true,
     uitleg: "" },
   { v: "Welke twee soorten snelheid onderscheid je bij geheugen?", a: "Vertraging (latency) en doorvoer (bandbreedte). Dual channel verbetert alleen de doorvoer, niet de vertraging.", o: "Dual channel", extra: true,
-    uitleg: "" },
-  { v: "Hoe weet je in welke sloten de modules moeten voor dual channel?", a: "Het moederbord schrijft voor welke sloten samen horen, vaak aangeduid met een kleur. Kijk ook in de handleiding van het moederbord: daar staat welke sloten je eerst moet vullen.", o: "Dual channel", extra: true,
     uitleg: "" },
   { v: "Wat is de eenvoudigste manier om dual channel goed te laten werken?", a: "Twee identieke modules gebruiken, liefst als set gekocht. Dan ben je zeker van dezelfde capaciteit, snelheid en type (single/double sided). Zet ze wel in de juiste sloten.", o: "Dual channel", extra: true,
     uitleg: "" },
@@ -684,16 +654,6 @@ const kaarten_IT_deel2_les2 = [
     uitleg: "" },
   { v: "Wanneer werden DDR1 tot en met DDR5 geïntroduceerd?", a: "DDR1 2000\nDDR2 2003\nDDR3 2007\nDDR4 2014\nDDR5 2020", o: "DDR-generaties",
     uitleg: "Ongeveer om de 3 tot 7 jaar een nieuwe generatie. Let op: DDR werd al in 1999 op grafische kaarten gebruikt, maar als werkgeheugen pas vanaf 2000." },
-  { v: "Geef de gegevens van DDR1 (jaar, bus, intern, prefetch, MT/s, volt).", a: "2000 – bus 100-200 MHz – intern 100-200 MHz – prefetch 2n – 200-400 MT/s – 2,5 / 2,6 V", o: "DDR-generaties",
-    uitleg: "Bij DDR1 werken de bus en de cellen nog even snel. 2n = 2 bits per interne toegang (de twee flanken)." },
-  { v: "Geef de gegevens van DDR2.", a: "2003 – bus 200-533 MHz – intern 100-267 MHz – prefetch 4n – 400-1067 MT/s – 1,8 V", o: "DDR-generaties",
-    uitleg: "Prefetch verdubbelt van 2n naar 4n: zo kan de bus 2 keer sneller dan bij DDR1 terwijl de cellen even snel blijven." },
-  { v: "Geef de gegevens van DDR3.", a: "2007 – bus 400-1067 MHz – intern 100-267 MHz – prefetch 8n – 800-2133 MT/s – 1,5 / 1,35 V", o: "DDR-generaties",
-    uitleg: "1,35 V is de zuinige variant (DDR3L), vaak in laptops." },
-  { v: "Geef de gegevens van DDR4.", a: "2014 – bus 800-1600 MHz – intern 200-400 MHz – prefetch 8n – 1600-3200 MT/s – 1,2 V", o: "DDR-generaties",
-    uitleg: "De meest gangbare DDR4 heeft 3200 MT/s, met een bandbreedte van 25,6 GB/s." },
-  { v: "Geef de gegevens van DDR5.", a: "2020 – bus 2400-4400 MHz – intern: niet ingevuld – prefetch 16n – 4800-8800 MT/s – 1,1 V", o: "DDR-generaties",
-    uitleg: "De interne snelheid stijgt nauwelijks; de winst komt vooral van de grotere prefetch en de snellere bus." },
   { v: "Wat is prefetch?", a: "Hoeveel bits er per interne toegang tegelijk klaargezet worden voor de bus.", o: "DDR-generaties",
     uitleg: "2n, 4n, 8n, 16n = 2, 4, 8 of 16 maal zoveel per toegang. Vergelijk met een ober die niet één bord per keer naar de keuken loopt, maar telkens een vol dienblad meeneemt." },
   // -- extra info, niet uit de cursus --
@@ -735,8 +695,6 @@ const kaarten_IT_deel2_les2 = [
     uitleg: "" },
   { v: "Waarom is SRAM groot en duur, en DRAM klein en goedkoop?", a: "SRAM: 6 transistoren per bit.; DRAM: 1 transistor en 1 condensator per bit. Minder onderdelen per bit = meer bits op dezelfde oppervlakte = goedkoper per bit.", o: "SRAM en DRAM vergeleken", extra: true,
     uitleg: "" },
-  { v: "Geef het ezelsbruggetje voor SRAM en DRAM.", a: "S van Snel → cache.; D van Dicht en goedkoop → werkgeheugen. Officieel staat S voor Statisch en D voor Dynamisch, maar dit helpt om het gebruik te onthouden.", o: "SRAM en DRAM vergeleken", extra: true,
-    uitleg: "" },
 
   // ===== Geheugenmodules › DIMM (slide 34) =====
   { v: "Waar staat DIMM voor en waar wordt het gebruikt?", a: "Dual In-line Memory Module. In desktops en servers.", o: "DIMM",
@@ -761,8 +719,6 @@ const kaarten_IT_deel2_les2 = [
     uitleg: "Een DIMM heeft een busbreedte van 64 bits (8 bytes). DDR5 (niet op de foto) heeft ook 288 pins. Let op de inkeping tussen de contacten: die zit bij elke generatie op een andere plaats, zodat je geen verkeerde generatie in het moederbord kan steken." },
   { v: "Waaraan zie je op deze foto dat een DDR3-module niet in een DDR4-sleuf past?", a: "De inkeping (uitsparing) tussen de contacten zit bij elke generatie op een andere plaats.", o: "DIMM", img: "afbeeldingen/ITdeel2les2_werkgeheugen/l2_s34_dimm.jpg",
     uitleg: "Zelfs DDR2 en DDR3 hebben allebei 240 pins, maar door de andere plaats van de inkeping past de ene niet in de sleuf van de andere. Zo kan je het moederbord of de module niet beschadigen met een verkeerde spanning (elke generatie werkt op een andere spanning, zie slide 31)." },
-  { v: "Hoeveel pins heeft een DDR4-DIMM (desktop)?\na) 184\nb) 240\nc) 260\nd) 288", a: "d) 288 pins", o: "DIMM",
-    uitleg: "DIMM: DDR 184, DDR2 en DDR3 240, DDR4 en DDR5 288. Valkuil c): 260 pins is een DDR4-SODIMM (laptop). Een SODIMM is kleiner, voor toestellen met weinig ruimte." },
 
   // ===== Geheugenmodules › SODIMM (slide 35) =====
   { v: "Waar staat SODIMM voor en waar wordt het gebruikt?", a: "Small Outline DIMM. In kleine toestellen: laptops, mini-pc's, printers, routers, switches…", o: "SODIMM",

@@ -434,11 +434,11 @@ const kaarten_IT_deel2_les8 = [
     uitleg: "Bij surround staan er luidsprekers rondom je, zodat het geluid van alle kanten komt, zoals in de bioscoop. De naam bestaat uit twee getallen: het eerste is het aantal gewone luidsprekers, het tweede (\".1\") is de subwoofer: een luidspreker speciaal voor de lage tonen (bas).\n\nDe \"…\" betekent dat er nog grotere systemen bestaan, bv. 9.1." },
   { v: "Wat betekent de .1 bij surround (bv. 5.1)?", a: "De subwoofer, voor de lage tonen (bas).", o: "Geluid",
     uitleg: "Bij surround staan er luidsprekers rondom je, zodat het geluid van alle kanten komt, zoals in de bioscoop. De naam bestaat uit twee getallen: het eerste is het aantal gewone luidsprekers, het tweede (\".1\") is de subwoofer: een luidspreker speciaal voor de lage tonen (bas)." },
-  { v: "Wat is 5.1?", a: "5 luidsprekers (links-, midden-, rechts-voor, links- en rechts-achter) + 1 subwoofer.", o: "Geluid",
+  { v: "Wat is 5.1?", a: "5 luidsprekers (links-, midden-, rechts-voor, links- en rechts-achter) + 1 subwoofer.", o: "Geluid", imgAntwoord: "afbeeldingen/ITdeel2les8_randapparatuur/surround_51.png",
     uitleg: "5.1: 5 luidsprekers (links-voor, midden-voor, rechts-voor, links-achter, rechts-achter) + 1 subwoofer." },
-  { v: "Wat is 6.1?", a: "De 5 van 5.1 plus een midden-achter + 1 subwoofer.", o: "Geluid",
+  { v: "Wat is 6.1?", a: "De 5 van 5.1 plus een midden-achter + 1 subwoofer.", o: "Geluid", imgAntwoord: "afbeeldingen/ITdeel2les8_randapparatuur/surround_61.png",
     uitleg: "6.1: 6 luidsprekers (de 5 van 5.1 plus een midden-achter) + 1 subwoofer." },
-  { v: "Wat is 7.1?", a: "De 5 van 5.1 plus twee aan de zijkanten + 1 subwoofer.", o: "Geluid",
+  { v: "Wat is 7.1?", a: "De 5 van 5.1 plus twee aan de zijkanten + 1 subwoofer.", o: "Geluid", imgAntwoord: "afbeeldingen/ITdeel2les8_randapparatuur/surround_71.png",
     uitleg: "7.1: 7 luidsprekers (de 5 van 5.1 plus twee aan de zijkanten) + 1 subwoofer." },
 
   // ===== Netwerken en modems (extra: staat in de inhoud, maar geen slide) =====
