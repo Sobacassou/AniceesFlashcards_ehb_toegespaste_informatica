@@ -42,6 +42,8 @@ const vakken = {
     // kaarten staan in flashcards_ITdeel2les7_poorten.js
     "II.7 – Poorten": (typeof kaarten_IT_deel2_les7 !== "undefined" ? kaarten_IT_deel2_les7 : ontbreekt("flashcards_ITdeel2les7_poorten.js")),
     "II.8 – Randapparatuur": (typeof kaarten_IT_deel2_les8 !== "undefined" ? kaarten_IT_deel2_les8 : ontbreekt("flashcards_ITdeel2les8_randapparatuur.js")),
+    // kaarten staan in flashcards_ITdeel3les1_software.js
+    "III.1 – Software": (typeof kaarten_IT_deel3_les1 !== "undefined" ? kaarten_IT_deel3_les1 : ontbreekt("flashcards_ITdeel3les1_software.js")),
   },
   "Data Essentials": {
     // voorlopig 5 dummykaarten, worden later vervangen door echte kaarten uit de cursus
