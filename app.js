@@ -44,6 +44,12 @@ const vakken = {
     "II.8 – Randapparatuur": (typeof kaarten_IT_deel2_les8 !== "undefined" ? kaarten_IT_deel2_les8 : ontbreekt("flashcards_ITdeel2les8_randapparatuur.js")),
     // kaarten staan in flashcards_ITdeel3les1_software.js
     "III.1 – Software": (typeof kaarten_IT_deel3_les1 !== "undefined" ? kaarten_IT_deel3_les1 : ontbreekt("flashcards_ITdeel3les1_software.js")),
+    // kaarten staan in flashcards_ITdeel5les1_introductie.js
+    "V.1 – Introductie OS": (typeof kaarten_IT_deel5_les1 !== "undefined" ? kaarten_IT_deel5_les1 : ontbreekt("flashcards_ITdeel5les1_introductie.js")),
+    // kaarten staan in flashcards_ITdeel5les2_processen.js
+    "V.2 – Processen en threads": (typeof kaarten_IT_deel5_les2 !== "undefined" ? kaarten_IT_deel5_les2 : ontbreekt("flashcards_ITdeel5les2_processen.js")),
+    // kaarten staan in flashcards_ITdeel5les3_geheugen.js
+    "V.3 – Geheugenbeheer": (typeof kaarten_IT_deel5_les3 !== "undefined" ? kaarten_IT_deel5_les3 : ontbreekt("flashcards_ITdeel5les3_geheugen.js")),
   },
   "Data Essentials": {
     // voorlopig 5 dummykaarten, worden later vervangen door echte kaarten uit de cursus
@@ -1225,11 +1231,6 @@ function toonOverzicht(kaart) {
     }).join("") +
     `</ol>`;
 
-  // op een onderwerp of module getikt terwijl het overzicht opengeklapt is: terug naar boven, compact.
-  // Gewoon naar de volgende kaart: het overzicht blijft open en de pagina blijft staan waar ze is.
-  if (ovOpen && ovGesprongen) { ovOpen = false; vak.classList.remove("open"); document.body.classList.remove("overzicht-open"); window.scrollTo(0, 0); }
-  else vak.scrollTop = vorigeScroll;    // nieuwe inhoud: het overzicht niet terug naar boven laten springen
-  ovGesprongen = false;
   // nummerkolom (slide, sectie, "8 opdr. 1" ...) zo breed als het langste nummer van dit hoofdstuk,
   // zodat elk nummer op één regel staat (minstens de vroegere 2.7rem)
   const nrLijst = vak.querySelector(".ov-onderwerpen.met-nrs");
@@ -1239,6 +1240,13 @@ function toonOverzicht(kaart) {
     nrLijst.querySelectorAll(".ov-nr").forEach(e => { breedste = Math.max(breedste, e.scrollWidth); });
     nrLijst.style.setProperty("--nr-breedte", Math.ceil(breedste > min + 1 ? breedste + 6 : min) + "px");   // past alles al: niets veranderen
   }
+  // pas NA het instellen van de nummerkolom de scrollpositie terugzetten: met de smallere standaardkolom
+  // is de lijst eerst korter, en dan zou de browser de scrollpositie inkorten (overzicht sprong naar boven)
+  // op een onderwerp of module getikt terwijl het overzicht opengeklapt is: terug naar boven, compact.
+  // Gewoon naar de volgende kaart: het overzicht blijft open en de pagina blijft staan waar ze is.
+  if (ovOpen && ovGesprongen) { ovOpen = false; vak.classList.remove("open"); document.body.classList.remove("overzicht-open"); window.scrollTo(0, 0); }
+  else vak.scrollTop = vorigeScroll;    // nieuwe inhoud: het overzicht niet terug naar boven laten springen
+  ovGesprongen = false;
   pasOverzichtAan();  zetOvDuim();
 }
 
