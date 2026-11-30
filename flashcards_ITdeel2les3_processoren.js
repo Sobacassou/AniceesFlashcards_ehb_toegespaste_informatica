@@ -182,6 +182,7 @@ const kaarten_IT_deel2_les3 = [
   { v: "In het tick-tock-model van Intel is een 'tick'…\na) een nieuwe architectuur.\nb) een nieuw (kleiner) productieproces.\nc) een optimalisatie van een bestaande architectuur.\nd) een nieuwe processorsocket.", a: "b) Een nieuw productieproces.", o: "Tick-tock", img: "afbeeldingen/ITdeel2les3_processoren/l3_s17_ticktock_vraag.jpg", imgAntwoord: "afbeeldingen/ITdeel2les3_processoren/l3_s17_ticktock.jpg",
     uitleg: "Tick = nieuw productieproces (kleinere transistors), tock = nieuwe architectuur. Ze wisselen af. Sinds 2016 is er een derde fase bij: proces – architectuur – optimalisatie (bv. Kaby Lake als optimalisatie van Skylake)." },
 
+  { v: "Juist of fout? Bij tick-tock is 'tick' een kleiner productieproces en 'tock' een nieuwe architectuur.", a: "Juist.", o: "Tick-tock", examen: true },
   // ===== Geschiedenis › Huidige markt: AMD (slide 20–21) =====
   { v: "Wat is AMD Zen?", a: "Een microarchitectuur uit 2017: een volledig nieuwe architectuur.", o: "Huidige markt: AMD",
     uitleg: "Met Zen werd AMD opnieuw concurrentieel met Intel, na jaren waarin de Bulldozer-architectuur achterbleef." },
@@ -392,6 +393,10 @@ const kaarten_IT_deel2_les3 = [
   { v: "Koppel elke beschrijving aan het juiste onderdeel van de processor (ALU, FPU, registers, Control Unit, bus unit):\n• rekent met gehele getallen\n• rekent met floating point getallen (kommagetallen)\n• kladblok: tijdelijke opslag voor gegevens en resultaten\n• 'brain within the brain': coördineert de informatiestroom\n• regelt het verkeer tussen de processor en de andere componenten", a: "• gehele getallen → ALU\n• kommagetallen → FPU\n• kladblok → registers\n• brain within the brain → Control Unit\n• verkeer naar buiten → bus unit", o: "Onderdelen",
     uitleg: "De Control Unit stuurt bewerkingen heen en weer, maar kan zelf niets vasthouden: daarvoor dienen de registers. De FPU was vroeger een aparte coprocessor, zie de 386 die kommagetallen via een aparte coprocessor berekende.\n\nAchtergrond (wordt niet gevraagd): Vergelijk de onderdelen van een processor met een keuken. Control unit = chef; ALU en FPU = koks; Registers = werkblad; Bus unit = deur De chef beslist, de koks werken, op het werkblad liggen de ingrediënten even klaar, en via de deur gaat alles binnen en buiten." },
 
+  { v: "De Control Unit in de processor …\na) stuurt de andere componenten in de processor aan om alles in goede banen te leiden.\nb) controleert het RAM-geheugen op fouten.\nc) is een register waarin een variabele op fouten gecontroleerd wordt.\nd) bevat de logica om op te tellen en logische bewerkingen (AND, OR, NOT) uit te voeren.", a: "a) Ze stuurt de andere componenten in de processor aan.", o: "Onderdelen", examen: true,
+    uitleg: "De Control Unit is de 'regelaar': ze haalt instructies op, decodeert ze en geeft de andere onderdelen opdrachten.\nd) beschrijft de ALU (Arithmetic Logic Unit), niet de Control Unit.\nb) en c) bestaan niet zo: foutcontrole van RAM is ECC of pariteit." },
+  { v: "Wat doet de ALU in de processor?\na) Ze stuurt de andere onderdelen aan.\nb) Ze rekent en voert logische bewerkingen uit (AND, OR, NOT).\nc) Ze bewaart het programma.\nd) Ze verbindt de processor met het RAM.", a: "b) Ze rekent en voert logische bewerkingen uit.", o: "Onderdelen", examen: true,
+    uitleg: "ALU = Arithmetic Logic Unit. De Control Unit stuurt aan (a)." },
   // ===== Bouw › AMD Bulldozer (slide 36) =====
   { v: "Wat toont het AMD Bulldozer-blokschema?", a: "Een module van 2 cores: bovenaan instruction cache, fetch, branch prediction en decoder; dan de dispatch controller; daaronder twee integer clusters en een gedeelde FPU (elk met L1 data cache); onderaan de gedeelde L2 Data Cache.", o: "AMD Bulldozer", img: "afbeeldingen/ITdeel2les3_processoren/l3_s36_bulldozer_vraag.jpg", imgAntwoord: "afbeeldingen/ITdeel2les3_processoren/l3_s36_bulldozer.jpg",
     uitleg: "Ook nog: Predecode/Pick, Write Coalescing Cache en Core Interface Unit. De L1 instruction cache is 64 kB, elke L1 data cache 16 kB, de L2 2048 kB (gedeeld).\n\nAchtergrond (wordt niet gevraagd): Wat is een integer cluster? Een uitvoeringseenheid voor gehele getallen (ALU's). In het schema zitten er ook AGU's (address generation units) en een scheduler in." },
@@ -458,6 +463,8 @@ const kaarten_IT_deel2_les3 = [
   { v: "Juist of fout? Om processors eerlijk te vergelijken, kijk je best naar het aantal transistors per mm².", a: "JUIST", o: "Nanometer: naam, geen maat",
     uitleg: "Dat is een echte maat voor de dichtheid, in tegenstelling tot de naam in nm die elke fabrikant anders gebruikt." },
 
+  { v: "Juist of fout? Bij een '7 nm'-chip is 7 nm de echte breedte van een transistor.", a: "Fout.", o: "Nanometer: naam, geen maat", examen: true,
+    uitleg: "De nanometer is vandaag een naam voor een generatie productieproces, geen echte maat." },
   // ===== Bouw › Productie en koeling (slide 40–41) =====
   { v: "Welke soorten koeling worden genoemd?", n: 3, a: "Actieve koeling, passieve koeling (heatsink), en ook waterkoeling is een optie.", o: "Productie en koeling", img: "afbeeldingen/ITdeel2les3_processoren/l3_s41_koeling.jpg", imgAntwoord: "afbeeldingen/ITdeel2les3_processoren/l3_s41_koeling.jpg",
     uitleg: "Op de slide: een koperen koelblok, een koeler met ventilator en voorbeelden van waterkoeling.\n\nAchtergrond (wordt niet gevraagd): Waar vind je een video over hoe een processor gemaakt wordt? https://www.youtube.com/watch?v=dX9CGRZwD-w Kort samengevat: uit zand wordt zuiver silicium gemaakt, dat in schijven (wafers) gesneden wordt. Daarop worden laag per laag de transistors 'belicht' (lithografie), daarna worden de chips uitgezaagd, getest en verpakt.\n\nAchtergrond (wordt niet gevraagd): Waarvan wordt een processor gemaakt? Van silicium (gemaakt uit zand). Daarom spreekt men van een siliciumchip, en van Silicon Valley.\n\nAchtergrond (wordt niet gevraagd): Wat is lithografie? Het laag per laag 'belichten' van de transistors op de wafer. Een beetje zoals een foto afdrukken, maar dan met extreem fijne patronen." },
@@ -544,6 +551,8 @@ const kaarten_IT_deel2_les3 = [
   { v: "De wet van Moore zegt (zoals hij vandaag gebruikt wordt) dat…\na) de kloksnelheid van processors elk jaar verdubbelt.\nb) het aantal transistors op een chip ongeveer om de 1,5 à 2 jaar verdubbelt.\nc) de prijs van een processor elke 2 jaar halveert.\nd) het aantal cores elk jaar verdubbelt.", a: "b) Het aantal transistors verdubbelt ongeveer om de 1,5 à 2 jaar.", o: "Wet van Moore",
     uitleg: "Oorspronkelijk zei Moore: elk jaar, later aangepast naar 1,5 à 2 jaar. Sinds de jaren 2010 vertraagt het tempo. a) is fout: de kloksnelheid loopt sinds ongeveer 2005 vast op 3 tot 6 GHz." },
 
+  { v: "Juist of fout? De wet van Moore zegt dat de kloksnelheid elke 2 jaar verdubbelt.", a: "Fout.", o: "Wet van Moore", examen: true,
+    uitleg: "De wet van Moore gaat over het aantal transistors op een chip: oorspronkelijk een verdubbeling per jaar, in realiteit om de 1,5 à 2 jaar." },
   // ===== Werking › Buffers en cache (slide 47–48) =====
   { v: "Waarom zijn er buffers en cachegeheugens nodig?", a: "De processor werkt veel te snel ten opzichte van het werkgeheugen. Daarom buffers en cachegeheugens (L1, L2 en L3).", o: "Buffers en cache",
     uitleg: "Herhaling uit het hoofdstuk Werkgeheugen." },
@@ -606,6 +615,8 @@ const kaarten_IT_deel2_les3 = [
   { v: "Wat gebeurt er als branch prediction de verkeerde tak voorspelt?\na) De processor crasht en moet herstarten.\nb) Er gaat veel tijd verloren, omdat de verkeerde instructies weggegooid moeten worden.\nc) Het programma geeft een fout resultaat.\nd) De cache wordt volledig gewist.", a: "b) Veel tijdverlies: de voorbereide instructies zijn voor niets en moeten weggegooid worden.", o: "Branch prediction",
     uitleg: "Het resultaat blijft correct (c fout): de processor merkt de fout en voert alsnog de juiste tak uit, maar dat kost tijd. Daarom bepaalt het voorspellingsalgoritme mee hoe snel de processor is.\n\nAchtergrond (wordt niet gevraagd): Wat gebeurt er als de processor de foute tak voorspelt? De pipeline moet leeggemaakt worden en opnieuw beginnen: veel tijdverlies. Alle instructies die al in de pipeline zaten, waren voor niets." },
 
+  { v: "Wat doet branch prediction?\na) Ze voorspelt welke kant een sprong (if) uitgaat, zodat de pipeline gevuld blijft.\nb) Ze voorspelt welke data in de cache moet.\nc) Ze verdeelt het werk over de cores.\nd) Ze verlaagt de kloksnelheid.", a: "a) Ze voorspelt welke kant een sprong uitgaat.", o: "Branch prediction", examen: true,
+    uitleg: "Is de voorspelling fout, dan moet de pipeline leeggemaakt worden en verlies je tijd." },
   // ===== Werking › Spectre en Meltdown (slide 52) =====
   { v: "Wat werd in 2018 bekend als keerzijde van de voorspelling?", a: "Spectre en Meltdown: via speculatieve uitvoering kan een proces data uit een ander proces lezen.", o: "Spectre en Meltdown",
     uitleg: "Bij een foute gok wordt het resultaat weggegooid, maar er blijven sporen in de cache waarmee een kwaadaardig programma bv. wachtwoorden van een ander programma kon afleiden." },
@@ -628,6 +639,7 @@ const kaarten_IT_deel2_les3 = [
   { v: "Spectre en Meltdown (2018)…\na) misbruiken de speculatieve uitvoering van de processor om data van een ander proces te lezen.\nb) zijn virussen die de BIOS overschrijven.\nc) ontstaan door oververhitting van de processor.\nd) zijn volledig opgelost: er worden geen nieuwe varianten meer gevonden.", a: "a) Ze misbruiken speculatieve uitvoering om data van een ander proces te lezen.", o: "Spectre en Meltdown",
     uitleg: "Dit is de keerzijde van de voorspelling: de processor voert alvast instructies uit, en via dat 'speculatieve' werk kan een proces stiekem data van een ander lezen, soms zelfs over virtuele machines heen. Oplossingen: updates van het besturingssysteem en microcode (kosten prestaties) en sinds 2019 aanpassingen in de hardware. d) is fout: er worden nog altijd nieuwe varianten gevonden." },
 
+  { v: "Juist of fout? Spectre en Meltdown misbruiken het speculatief uitvoeren van instructies.", a: "Juist.", o: "Spectre en Meltdown", examen: true },
   // ===== Registers (slide 53) =====
   { v: "Wat zijn registers?", a: "Geheugenplaatsen in de processor zelf.", o: "Registers",
     uitleg: "De kleinste en snelste geheugenplaatsen, bovenaan de geheugenhiërarchie (zie hoofdstuk Werkgeheugen)." },

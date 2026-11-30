@@ -37,6 +37,8 @@ const kaarten_IT_deel5_les3 = [
   { v: "Benoem 1 tot 7: wat gebeurt er in elke stap (a) tot (g) van swapping?", a: "1 = A start\n2 = B start\n3 = C start\n4 = A gaat naar de opslag\n5 = D start\n6 = B gaat naar de opslag\n7 = A komt terug, elders in het RAM", o: "Swapping", img: "afbeeldingen/ITdeel5les3_geheugen/v3_s07_swapping_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les3_geheugen/v3_s07_swapping.png" },
   { v: "Lees het schema: waar komt A terug in stap (g)?", a: "Elders in het RAM: in het gat van B, niet op zijn oude plaats.", o: "Swapping", img: "afbeeldingen/ITdeel5les3_geheugen/v3_s07_swapping_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les3_geheugen/v3_s07_swapping.png",
     uitleg: "Daarom moeten de adressen van A vertaald worden: daarvoor dienen address spaces." },
+  { v: "Juist of fout? Bij swapping gaat het hele proces naar de opslag.", a: "Juist.", o: "Swapping", examen: true,
+    uitleg: "Bij paging gaan enkel pages." },
   // ===== Gaten in het geheugen =====
   { v: "Wat blijft er na swapping over in het geheugen?", a: "Gaten tussen de processen.", o: "Gaten in het geheugen",
     uitleg: "Zie stap (f) en (g) van swapping." },
@@ -53,6 +55,8 @@ const kaarten_IT_deel5_les3 = [
   { v: "Wat is een page frame?", a: "Een stuk van het RAM, even groot als een page.", o: "Virtual memory" },
   { v: "Waar kan een page staan?", a: "In een page frame, of niet in het RAM.", o: "Virtual memory" },
   { v: "Moeten alle pages in het RAM staan om een programma te laten draaien?", a: "Nee.", o: "Virtual memory" },
+  { v: "Juist of fout? Het grote verschil tussen paging en swapping is dat bij paging het hele niet-actieve proces naar de HDD gaat, terwijl bij swapping enkel stukken van het proces kunnen gaan.", a: "Fout.", o: "Virtual memory", examen: true,
+    uitleg: "Het is omgekeerd: bij swapping gaat het hele proces naar de opslag. Bij paging gaan enkel pages (stukken van een vaste grootte, meestal 4 KB)." },
   // ===== Pages en page frames =====
   { v: "Hoe groot is de address space in het voorbeeld, en hoe groot het RAM?", a: "Address space: 16 pages van 4 KB = 64 KB.\nRAM: 8 page frames = 32 KB.", o: "Pages en page frames" },
   { v: "Wat betekenen een cijfer en een X in de virtuele address space?", a: "Een cijfer = het page frame waar de page staat.\nX = de page staat niet in het RAM.", o: "Pages en page frames", img: "afbeeldingen/ITdeel5les3_geheugen/v3_s11_pages_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les3_geheugen/v3_s11_pages.png" },
@@ -67,6 +71,8 @@ const kaarten_IT_deel5_les3 = [
   { v: "Welke adressen gaan over de bus naar het geheugen?", a: "Alleen fysieke adressen.", o: "De MMU vertaalt" },
   { v: "Benoem 1 tot 9 op het schema van de MMU.", a: "1 = CPU-package\n2 = CPU\n3 = virtueel adres\n4 = MMU\n5 = memory management unit\n6 = fysiek adres\n7 = geheugen (RAM)\n8 = disk controller\n9 = bus", o: "De MMU vertaalt", img: "afbeeldingen/ITdeel5les3_geheugen/v3_s12_mmu_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les3_geheugen/v3_s12_mmu.png",
     uitleg: "De MMU zit samen met de CPU in de CPU-package." },
+  { v: "Wat doet de MMU?\na) Ze zet virtuele adressen om in fysieke adressen.\nb) Ze kiest welke page eruit moet.\nc) Ze maakt nieuwe processen.\nd) Ze beheert de schijf.", a: "a) Virtuele adressen omzetten in fysieke.", o: "De MMU vertaalt", examen: true,
+    uitleg: "b) doet het OS met een page replacement algoritme." },
   // ===== Page fault =====
   { v: "Wat zegt de present/absent bit?", a: "Of een page in een page frame staat.", o: "Page fault" },
   { v: "Wat is een page fault?", a: "Het programma vraagt een absent page, en de MMU stuurt een trap naar het OS.", o: "Page fault" },
@@ -90,6 +96,8 @@ const kaarten_IT_deel5_les3 = [
     uitleg: "Virtueel adres 20 = page 0, offset 20." },
   { v: "Oefening: virtueel adres 25000 ligt in page 6. Wat gebeurt er?", a: "Een page fault: rij 6 heeft present 0.", o: "De stappen van de MMU", extra: true, img: "afbeeldingen/ITdeel5les3_geheugen/v3_s14_translation.png",
     uitleg: "25000 / 4096 = 6, rest 424." },
+  { v: "Pages zijn 4 KB (4096 bytes). Page 3 staat in frame 0. Wat is het fysieke adres van het virtuele adres 12300?", a: "12.", o: "De stappen van de MMU", examen: true,
+    uitleg: "12300 = 3 × 4096 + 12: page 3, offset 12.\nPage 3 staat in frame 0: fysiek adres = 0 × 4096 + 12 = 12." },
   // ===== Wat staat in de page table? =====
   { v: "Wat staat er per page in de page table (onder andere)?", a: "Het page frame number en de present/absent bit\nReferenced (R)\nModified (M)", o: "Wat staat in de page table?" },
   { v: "Wat zegt de referenced-bit (R)?", a: "Is de page recent nog gebruikt?", o: "Wat staat in de page table?" },
@@ -97,6 +105,7 @@ const kaarten_IT_deel5_les3 = [
   { v: "Wat is een dirty page, en wat moet er mee gebeuren?", a: "Een gewijzigde page (M = 1). Ze moet terug naar de opslag voor haar frame vrij is.", o: "Wat staat in de page table?" },
   { v: "Staat in de page table ook waar een page in de opslag staat?", a: "Nee, dat houdt het OS apart bij.", o: "Wat staat in de page table?" },
   { v: "Benoem 1 tot 6 op deze page table entry.", a: "1 = caching disabled\n2 = referenced (R)\n3 = modified (M)\n4 = protection\n5 = present/absent\n6 = page frame number", o: "Wat staat in de page table?", img: "afbeeldingen/ITdeel5les3_geheugen/v3_s16_entry_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les3_geheugen/v3_s16_entry.png" },
+  { v: "Juist of fout? Een dirty page (M = 1) moet eerst naar de opslag geschreven worden voor haar frame vrij is.", a: "Juist.", o: "Wat staat in de page table?", examen: true },
   // ===== Multilevel page tables =====
   { v: "Waarom is één page table per proces een probleem sinds x64?", a: "De address space is enorm: één page table zou per proces groter zijn dan het RAM zelf.", o: "Multilevel page tables" },
   { v: "Wat is de oplossing voor te grote page tables?", a: "De page table opsplitsen in levels: een boom van kleine tabellen.", o: "Multilevel page tables" },
@@ -113,6 +122,8 @@ const kaarten_IT_deel5_les3 = [
   { v: "Waarom is het optimale algoritme niet realiseerbaar?", a: "Het OS weet niet welke page het programma later vraagt.", o: "Het optimale algoritme" },
   { v: "Waarvoor dient het optimale algoritme dan wel?", a: "Als maatstaf (benchmark) voor de andere algoritmen.", o: "Het optimale algoritme",
     uitleg: "Het is wel te meten bij een tweede run met dezelfde invoer." },
+  { v: "Juist of fout? Het optimale page replacement algoritme wordt in de praktijk gebruikt.", a: "Fout.", o: "Het optimale algoritme", examen: true,
+    uitleg: "Het OS weet niet welke page later nodig is. Het optimale algoritme dient enkel als maatstaf." },
   // ===== Not recently used (NRU) =====
   { v: "Welke bits gebruikt NRU?", a: "De R- en de M-bit uit de page table.", o: "Not recently used (NRU)" },
   { v: "Wat doet het OS met de R-bit bij NRU?", a: "Het zet de R-bit van alle pages op vaste tijdstippen terug op 0.", o: "Not recently used (NRU)" },
@@ -132,6 +143,7 @@ const kaarten_IT_deel5_les3 = [
   { v: "Wat gebeurt er bij second chance met de oudste page als R = 0, en als R = 1?", a: "R = 0: ze gaat eruit.\nR = 1: ze krijgt een tweede kans: R wordt 0 en ze gaat achteraan.", o: "Second chance" },
   { v: "Lees het schema: er is een page fault op tijdstip 20. A is de oudste, maar heeft R = 1. Wat gebeurt er (vul 1 tot 3 aan)?", a: "1 = (b) tweede kans: R wordt 0, A gaat achteraan alsof hij net geladen is\n2 = 20\n3 = A", o: "Second chance", img: "afbeeldingen/ITdeel5les3_geheugen/v3_s22_second_chance_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les3_geheugen/v3_s22_second_chance.png",
     uitleg: "Daarna kijkt het algoritme naar B, nu de oudste." },
+  { v: "Welke bit gebruikt second chance bovenop FIFO?\na) De M-bit\nb) De R-bit\nc) De present/absent bit\nd) De protection bits", a: "b) De R-bit (referenced).", o: "Second chance", examen: true },
   // ===== Clock =====
   { v: "Wat is clock?", a: "Second chance, maar de pages staan in een cirkel.", o: "Clock" },
   { v: "Waarom is clock sneller dan second chance?", a: "Een wijzer wijst naar de oudste page. In plaats van pages achteraan te zetten, schuift de wijzer op.", o: "Clock" },
@@ -180,6 +192,8 @@ const kaarten_IT_deel5_les3 = [
   { v: "Vul de frames en page faults aan met FIFO (kolom 1 tot 10). Reeks: 1 2 1 3 1 4 1 2 1 3, 3 page frames.", a: "Na elke vraag (frame 1, 2, 3 – fault):\n1: 1 – ja\n2: 1 2 – ja\n3: 1 2 – nee\n4: 1 2 3 – ja\n5: 1 2 3 – nee\n6: 4 2 3 – ja\n7: 4 1 3 – ja\n8: 4 1 2 – ja\n9: 4 1 2 – nee\n10: 3 1 2 – ja\nTotaal: 7 page faults", o: "FIFO: 7 page faults", img: "afbeeldingen/ITdeel5les3_geheugen/v3_s32_fifo_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les3_geheugen/v3_s32_fifo.png",
     uitleg: "Bij page 4 gaat page 1 eruit, net de page die het programma het meest gebruikt." },
   { v: "Hoeveel page faults geeft FIFO voor 1 2 1 3 1 4 1 2 1 3 met 3 frames, en waarom zoveel?", a: "7. Bij page 4 gaat page 1 eruit, net de page die het programma het meest gebruikt.", o: "FIFO: 7 page faults" },
+  { v: "3 page frames, de reeks is 1 2 3 4 1 2. Hoeveel page faults geeft FIFO?", a: "6.", o: "FIFO: 7 page faults", examen: true,
+    uitleg: "1, 2, 3: telkens een fault (3).\n4: page 1 eruit (4).\n1: page 2 eruit (5).\n2: page 3 eruit (6).\nTotaal 6." },
   // ===== LRU: 6 page faults =====
   { v: "Vul de frames en page faults aan met LRU (kolom 1 tot 10). Reeks: 1 2 1 3 1 4 1 2 1 3, 3 page frames.", a: "Na elke vraag (frame 1, 2, 3 – fault):\n1: 1 – ja\n2: 1 2 – ja\n3: 1 2 – nee\n4: 1 2 3 – ja\n5: 1 2 3 – nee\n6: 1 4 3 – ja\n7: 1 4 3 – nee\n8: 1 4 2 – ja\n9: 1 4 2 – nee\n10: 1 3 2 – ja\nTotaal: 6 page faults", o: "LRU: 6 page faults", img: "afbeeldingen/ITdeel5les3_geheugen/v3_s33_lru_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les3_geheugen/v3_s33_lru.png",
     uitleg: "Page 1 wordt telkens gebruikt en blijft dus staan." },

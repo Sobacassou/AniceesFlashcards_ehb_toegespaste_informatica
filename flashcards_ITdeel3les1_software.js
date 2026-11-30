@@ -68,6 +68,7 @@ const kaarten_IT_deel3_les1 = [
     uitleg: "Je werkt enkel met hexadecimale of binaire getallen, en er is geen ascii: geen leesbare woorden.\nEen fout vinden in een lange rij getallen zoals B0 05 04 03 is bijna onmogelijk." },
   { v: "Waarom is programmeren in machinecode zo moeilijk? (2 redenen uit de cursus)", a: "Enkel hexadecimale of binaire getallen.\nGeen ascii.", o: "Assembly: op-code en operanden",
     uitleg: "Geen ascii = geen letters of woorden die je kan lezen, enkel getallen." },
+  { v: "Waaruit bestaat een opdracht in Assembly?\na) Een op-code en operanden\nb) Enkel bits\nc) Een functie en parameters\nd) Een compiler en een assembler", a: "a) Een op-code (wat er moet gebeuren) en operanden (waarmee of waarop).", o: "Assembly: op-code en operanden", examen: true },
   // ===== Assembly en de assembler =====
   { v: "Wat voor programmeertaal is Assembly?", a: "Een laag-niveau programmeertaal.", o: "Assembly en de assembler", img: "afbeeldingen/ITdeel3les1_software/s1_weg_naar_machinecode_vraag.png", imgAntwoord: "afbeeldingen/ITdeel3les1_software/s1_weg_naar_machinecode.png",
     uitleg: "Laag niveau = heel dicht bij de taal van de processor." },
@@ -87,6 +88,8 @@ const kaarten_IT_deel3_les1 = [
     uitleg: "Op het schema: 7 = compiler, 8 = assembler, 9 = compiler (rechtstreeks)." },
   { v: "Benoem 1 tot 10 op dit schema.", a: "1 = hogere programmeertaal\n2 = C, Java, C++, C#\n3 = Assembly\n4 = MOV, ADD (woorden)\n5 = machinecode\n6 = B0 = 1011 0000 (bits)\n7 = compiler\n8 = assembler\n9 = compiler (rechtstreeks)\n10 = disassembleren", o: "Assembly en de assembler", img: "afbeeldingen/ITdeel3les1_software/s1_weg_naar_machinecode_vraag.png", imgAntwoord: "afbeeldingen/ITdeel3les1_software/s1_weg_naar_machinecode.png",
     uitleg: "Van boven naar onder wordt de taal steeds lager (dichter bij de processor). De stippellijn gaat terug: machinecode terug omzetten naar Assembly." },
+  { v: "Wat zet Assembly om naar machinecode?\na) Een compiler\nb) Een assembler\nc) Een disassembler\nd) De processor", a: "b) Een assembler.", o: "Assembly en de assembler", examen: true,
+    uitleg: "Een disassembler doet het omgekeerde. Een compiler zet een hogere programmeertaal om." },
   // ===== Hogere programmeertalen =====
   { v: "Is Assembly een taal van laag of hoog niveau?", a: "Nog steeds laag niveau.", o: "Hogere programmeertalen",
     uitleg: "Beter dan het bitniveau, maar dicht bij de processor." },
@@ -114,6 +117,8 @@ const kaarten_IT_deel3_les1 = [
     uitleg: "Komt er een nieuwe processor, dan moet men één nieuwe compiler maken, niet alle programma's herschrijven." },
   { v: "Benoem 1 tot 5 op dit schema.", a: "1 = 1 programma, meerdere compilers\n2 = niet machine-afhankelijk\n3 = compiler voor x86\n4 = compiler voor ARM\n5 = machine-afhankelijk", o: "De compiler", img: "afbeeldingen/ITdeel3les1_software/s1_compilers_vraag.png", imgAntwoord: "afbeeldingen/ITdeel3les1_software/s1_compilers.png",
     uitleg: "Het programma in C is niet machine-afhankelijk; de compilers en de machinecode wel." },
+  { v: "Juist of fout? Een compiler is machine-afhankelijk.", a: "Juist.", o: "De compiler", examen: true,
+    uitleg: "Voor x86 en ARM heb je een andere compiler nodig. Het programma in C zelf is niet machine-afhankelijk." },
   // ===== Instructies in hogere programmeertalen =====
   { v: "Waarnaar wordt een instructie in een hogere programmeertaal vertaald?", a: "Naar één of meerdere instructies in een lagere programmeertaal (bv. Assembly).", o: "Instructies in hogere programmeertalen", img: "afbeeldingen/ITdeel3les1_software/s1_cpp_naar_assembly_vraag.png", imgAntwoord: "afbeeldingen/ITdeel3les1_software/s1_cpp_naar_assembly.png" },
   { v: "Vul de Assembly in voor som = get1 + get2; (1 tot 6).", a: "1 MOV  2 bl, [get1]\n3 ADD  4 bl, [get2]\n5 MOV  6 [som], bl", o: "Instructies in hogere programmeertalen", img: "afbeeldingen/ITdeel3les1_software/s1_cpp_naar_assembly_vraag.png", imgAntwoord: "afbeeldingen/ITdeel3les1_software/s1_cpp_naar_assembly.png",
@@ -153,6 +158,8 @@ const kaarten_IT_deel3_les1 = [
   { v: "Wat is het verschil tussen = en == in C-achtige talen?", a: "= kent een waarde toe.\n== vergelijkt twee waarden (is gelijk aan?).", o: "Semantiek van een programma", extra: true },
   { v: "Benoem 1 tot 8 op dit schema van fouten.", a: "1 = syntaxfout\n2 = semantische fout\n3 = compiler: foutmelding\n4 = programma wordt niet omgezet naar machinecode\n5 = compiler merkt het niet op\n6 = eventueel een waarschuwing\n7 = programma wordt wel gemaakt\n8 = verantwoordelijkheid van de programmeur", o: "Semantiek van een programma", img: "afbeeldingen/ITdeel3les1_software/s1_fouten_vraag.png", imgAntwoord: "afbeeldingen/ITdeel3les1_software/s1_fouten.png",
     uitleg: "Links ontbreken een ; en een }: syntaxfouten. Rechts staat if (a=b), waar if (a==b) bedoeld was: een semantische fout." },
+  { v: "Juist of fout? Een semantische fout wordt altijd door de compiler gevonden.", a: "Fout.", o: "Semantiek van een programma", examen: true,
+    uitleg: "De compiler vindt syntaxfouten. Een semantische fout (bv. if (a=b) in plaats van if (a==b)) merkt hij meestal niet op: het programma wordt wel gemaakt." },
 ];
 
 kaarten_IT_deel3_les1.structuur = [

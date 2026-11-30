@@ -128,6 +128,8 @@ const kaarten_IT_deel2_les7 = [
   { v: "Wat is het verschil tussen de seriële D-SUB en de vga-D-SUB?", a: "Serieel: 9 pinnen in 2 rijen (DE-9). VGA: 15 gaatjes in 3 rijen.", o: "De seriële poort", extra: true,
     uitleg: "Goed om te weten: Deze D-vormige connectorvorm heet D-SUB. De seriële poort is een D-SUB met 9 pinnen (DE-9); de vga-poort is ook een D-SUB, maar met 15 gaatjes in drie rijen." },
 
+  { v: "Welke soort poort zie je op de foto?\na) Een parallelle poort\nb) Een seriële poort\nc) Een VGA-poort\nd) Een AGP-poort\ne) Een PS/2 DIN-poort", a: "b) Een seriële poort.", o: "De seriële poort", examen: true, img: "afbeeldingen/ITexamen/ex_seriele_poort.jpg",
+    uitleg: "Een mannelijke D-sub-connector met 9 pinnen in 2 rijen (5 en 4): de seriële poort (RS-232, COM-poort, DE-9).\nVGA heeft 15 pinnen in 3 rijen en is vrouwelijk.\nDe parallelle poort heeft 25 gaatjes. PS/2 is rond. AGP is een uitbreidingsslot op het moederbord, geen poort aan de buitenkant." },
   // ===== PS/2 (slide 4) =====
   { v: "Waarvoor dient de PS/2-poort?", a: "Voor de aansluiting van een muis of een keyboard.", o: "PS/2",
     uitleg: "PS/2 is een oudere poort om een muis of een toetsenbord (keyboard) aan te sluiten. De naam komt van de IBM Personal System/2, een computer uit 1987 waarop deze poort voor het eerst verscheen. Vandaag sluit je muis en toetsenbord bijna altijd via USB aan, maar sommige moederborden (vooral voor gamers) hebben nog een PS/2-poort.\n\nVoor het aansluiten van een muis of toetsenbord." },
@@ -364,6 +366,8 @@ const kaarten_IT_deel2_les7 = [
   { v: "USB-C zegt niets over de snelheid. Waar kijk je dan naar om de snelheid te kennen?", a: "Naar de snelheid en de logo's, niet naar de vorm.", o: "USB-C", extra: true,
     uitleg: "Dit is de belangrijkste zin van de slide. USB-C zegt enkel iets over de vorm van de stekker, niet over hoe snel de verbinding is of wat ze kan. Een goedkope telefoon kan een USB-C-poort hebben die maar zo traag is als USB 2.0 (480 Mbit/s) en geen beeld kan doorsturen, terwijl een dure laptop via dezelfde vorm 40 Gbit/s en beeld aanbiedt. Kijk dus naar de snelheid en de logo's (slides 13 tot 15), niet naar de vorm." },
 
+  { v: "Juist of fout? USB-C is de naam van een stekkervorm, geen snelheid.", a: "Juist.", o: "USB-C", examen: true,
+    uitleg: "Een USB-C-stekker kan USB 2.0 of veel sneller zijn. De snelheid staat op de verpakking of de poort." },
   // ===== USB-connectoren: overzicht (slide 11) =====
   { v: "Welke USB-connector staat op plaats 1 tot 10?", a: "USB 1.0 – 2.0: 1 = A · 2 = B · 3 = mini-A · 4 = mini-B · 5 = micro-A · 6 = micro-B\nUSB 3.0 – 3.1: 7 = A · 8 = B · 9 = micro-B · 10 = C", o: "USB-connectoren: overzicht", img: "afbeeldingen/ITdeel2les7_poorten/l7_s11_overzicht_vraag.jpg", imgAntwoord: "afbeeldingen/ITdeel2les7_poorten/l7_s11_overzicht.jpg",
     uitleg: "De USB 3-versies hebben extra contacten (de extra gele vakjes op de tekening). Daarom is de USB 3 micro-B breder: hij bestaat uit twee delen.\n\nWat zie je op de afbeelding? Links staat de kolom USB 1.0 – 2.0 met zes tekeningen: A (lange platte rechthoek met vier gele contactjes), B (vierkant met afgeschuinde bovenhoeken), Mini-A en Mini-B (kleine, smalle stekkers) en Micro-A en Micro-B (nog plattere stekkers). Rechts staat de kolom USB 3.0 – 3.1 met vier tekeningen in blauw: A (dezelfde vorm als de oude A, maar met meer contacten, in twee rijen), B (de vierkante vorm met een extra blokje bovenop: daardoor is hij hoger), Micro-B (breder: een gewone micro-B met een extra deel ernaast) en C (een kleine ovale vorm met afgeronde uiteinden)." },
@@ -410,6 +414,8 @@ const kaarten_IT_deel2_les7 = [
   { v: "Wat is er fysiek veranderd bij USB 3?", a: "Er zitten extra draden in de kabel.", o: "USB 2 en USB 3",
     uitleg: "Daarvoor zitten er extra draden in de kabel en extra contacten in de stekker (zie slide 9). De poort en de connector zijn vaak blauw, zodat je ze herkent." },
 
+  { v: "Juist of fout? USB 3.0 is backward compatible met USB 2.0, maar niet met USB 1.0 of USB 1.1.", a: "Fout.", o: "USB 2 en USB 3", examen: true,
+    uitleg: "USB is achterwaarts compatibel met alle oudere versies: een USB 1.1-toestel werkt ook in een USB 3-poort, maar dan aan de snelheid van het oudste onderdeel (de zwakste schakel)." },
   // ===== USB: de huidige benamingen (slide 13) =====
   { v: "Geef de huidige USB-benamingen op de verpakking, met hun snelheid.", a: "", o: "USB: de huidige benamingen",
     tabel: [["Naam op de verpakking", "Snelheid", "Opmerking"], ["USB 5Gbps", "5 Gbit/s", ""], ["USB 10Gbps", "10 Gbit/s", ""], ["USB 20Gbps", "20 Gbit/s", "enkel met USB-C"], ["USB 40Gbps", "40 Gbit/s", "USB4"], ["USB 80Gbps", "80 Gbit/s", "USB4 Version 2.0, in één richting tot 120 Gbit/s"]],
@@ -511,6 +517,7 @@ const kaarten_IT_deel2_les7 = [
   { v: "Wat is het advies bij de regel van de zwakste schakel?", a: "Gebruik compatibele componenten die allemaal de hoogste snelheid aankunnen.", o: "De zwakste schakel",
     uitleg: "Zorg dus dat alle onderdelen in de keten de hoogste snelheid aankunnen: poort, kabel, hub én toestel." },
 
+  { v: "Juist of fout? De snelheid van een USB-verbinding hangt af van de traagste schakel: poort, kabel of toestel.", a: "Juist.", o: "De zwakste schakel", examen: true },
   // ===== Een HD-film van 25 GB kopiëren (slide 17) =====
   { v: "Hoe lang duurt het om een HD-film van 25 GB te kopiëren via USB 2.0, USB 5Gbps, 10Gbps, 20Gbps en 40Gbps?", a: "", o: "Een HD-film van 25 GB kopiëren",
     tabel: [["Standaard", "Snelheid", "Duur"], ["USB 2.0", "480 Mbit/s", "ongeveer 7 minuten"], ["USB 5Gbps", "5 Gbit/s", "40 seconden"], ["USB 10Gbps", "10 Gbit/s", "20 seconden"], ["USB 20Gbps", "20 Gbit/s", "10 seconden"], ["USB 40Gbps", "40 Gbit/s", "5 seconden"]],
@@ -542,6 +549,8 @@ const kaarten_IT_deel2_les7 = [
   { v: "Welke twee dingen kosten in de praktijk extra tijd?", a: "Het protocol (controle- en adresgegevens) en de schijf (lees- en schrijfsnelheid).", o: "Een HD-film van 25 GB kopiëren", extra: true,
     uitleg: "Dit is de theoretische minimumtijd: het snelst mogelijke. In werkelijkheid duurt het langer, om twee redenen. Het protocol (de afspraken van USB) gebruikt zelf een deel van de snelheid voor controle- en adresgegevens. En de schijf moet de gegevens ook snel genoeg kunnen lezen en schrijven; een trage harde schijf wordt dan de zwakste schakel." },
 
+  { v: "Hoe lang duurt het theoretisch om 25 GB te kopiëren via USB 3 (5 Gbit/s)?", a: "40 seconden.", o: "Een HD-film van 25 GB kopiëren", examen: true,
+    uitleg: "25 GB = 25 × 8 = 200 Gbit.\n200 Gbit / 5 Gbit/s = 40 s.\nIn de praktijk duurt het langer." },
   // ===== USB: apparaatklassen (slide 18–19) =====
   { v: "Geef de 6 USB-apparaatklassen uit de cursus.", a: "HID, mass storage, communications device, printer device, audio device class en video device class.", o: "USB: apparaatklassen",
     uitleg: "Goed om te weten: Samen zijn er dus zes klassen om te kennen: HID, mass storage, communications device, printer device, audio device class en video device class." },
@@ -708,6 +717,8 @@ const kaarten_IT_deel2_les7 = [
   { v: "Welke kleur heeft de DVI-poort op de foto?", a: "Wit.", o: "Beeldschermpoorten: VGA en DVI", img: "afbeeldingen/ITdeel2les7_poorten/l7_s24_dvi.jpg",
     uitleg: "Wat zie je op de afbeelding? Rechts twee foto's. Bovenaan een blauwe VGA-stekker met twee schroefjes, boven een blauwe vrouwelijke VGA-poort met 15 gaatjes in drie rijen. Onderaan een witte DVI-poort op de achterkant van een pc: een brede rechthoekige poort met veel gaatjes in drie rijen en aan de rechterkant een plat gleufje met vier gaatjes eromheen." },
 
+  { v: "Juist of fout? VGA draagt een digitaal signaal.", a: "Fout.", o: "Beeldschermpoorten: VGA en DVI", examen: true,
+    uitleg: "VGA is analoog. DVI, HDMI en DisplayPort zijn digitaal." },
   // ===== Beeldschermpoorten: HDMI (slide 25) =====
   { v: "Waarvoor staat HDMI?", a: "High-Definition Multimedia Interface.", o: "Beeldschermpoorten: HDMI",
     uitleg: "HDMI staat voor High-Definition Multimedia Interface." },
@@ -777,6 +788,8 @@ const kaarten_IT_deel2_les7 = [
   { v: "Wat is het verschil tussen een DisplayPort- en een HDMI-stekker om ze te herkennen?", a: "DisplayPort heeft één schuine hoek, HDMI twee.", o: "Beeldschermpoorten: DisplayPort", extra: true,
     uitleg: "Goed om te weten: Herken DisplayPort aan de ene schuine hoek; HDMI heeft twee schuine hoeken aan de onderkant." },
 
+  { v: "Zet de kruisjes per poort (meerdere per rij mogelijk): digitaal signaal, daisychaining, audio samen met het beeld.\n• VGA\n• DVI\n• HDMI\n• DisplayPort", a: "VGA: niets (analoog).\nDVI: digitaal.\nHDMI: digitaal, audio.\nDisplayPort: digitaal, daisychaining, audio.", o: "Beeldschermpoorten: DisplayPort", examen: true, tabel: [["", "Digitaal", "Daisychaining", "Audio"], ["VGA", "", "", ""], ["DVI", "X", "", ""], ["HDMI", "X", "", "X"], ["DisplayPort", "X", "X", "X"]],
+    uitleg: "Let op: een fout kruisje kost punten.\nVGA is analoog. DVI is digitaal maar draagt geen audio. HDMI draagt beeld én geluid. DisplayPort kan bovendien daisychainen: schermen in een ketting aan elkaar." },
   // ===== Externe poorten overzicht (slide 27) =====
   { v: "Welke poort staat op plaats 1 tot 12 van dit achterpaneel?", a: "1 = PS/2-poort · 2 = D-SUB-poort (vga) · 3 = Optical Digital Audio Output · 4 = USB 2.0 · 5 = USB 3.0 · 6 = GbE LAN\n7 = USB 3.0 · 8 = Dual-link DVI · 9 = DisplayPort · 10 = HDMI · 11 = eSATA-connector · 12 = HD Audio", o: "Externe poorten overzicht", img: "afbeeldingen/ITdeel2les7_poorten/l7_s27_overzicht_vraag.jpg", imgAntwoord: "afbeeldingen/ITdeel2les7_poorten/l7_s27_overzicht.jpg" },
   { v: "Hoe heet de vga-poort op het overzicht van de externe poorten?", a: "De D-SUB-poort.", o: "Externe poorten overzicht", imgAntwoord: "afbeeldingen/ITdeel2les7_poorten/l7_s27_overzicht.jpg",

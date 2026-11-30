@@ -26,6 +26,8 @@ const kaarten_IT_deel2_les6 = [
   { v: "In welk jaar kwam de cd op de markt, en waarvoor werd hij eerst gebruikt?", a: "In 1982, als audio-cd: een geluidsdrager voor muziek.", o: "De cd: oorsprong",
     uitleg: "De cd werd ontwikkeld door Philips en Sony. Geluidsdrager = iets waar je muziek op zet.\n\nLater werd de cd ook de standaard voor data-opslag op computers: de CD-ROM.\n\nGeluidsdrager betekent: iets waar je muziek op zet. De cd was dus eerst de audio-cd. Later ging men er ook computerdata op zetten." },
 
+  { v: "Bij optical storage wordt de data weggeschreven …\na) circulair, in naast elkaar liggende tracks, van binnen naar buiten.\nb) circulair, in naast elkaar liggende tracks, van buiten naar binnen.\nc) in een spiraal, van binnen naar buiten.\nd) in een spiraal, van buiten naar binnen.", a: "c) In een spiraal, van binnen naar buiten.", o: "De cd: oorsprong", examen: true,
+    uitleg: "Een cd, dvd of Blu-ray heeft één lang spiraalvormig spoor dat binnenaan begint.\nCirculaire, naast elkaar liggende tracks zijn typisch voor magnetische schijven (HDD, floppy)." },
   // ===== Een cd lezen met licht (slide 4) =====
   { v: "Draait een cd altijd aan dezelfde snelheid?", a: "Nee: de draaisnelheid hangt af van de fabrikant en is niet altijd constant. Het buitenste gedeelte draait trager, het binnenste sneller.", o: "Een cd lezen met licht", imgAntwoord: "afbeeldingen/ITdeel2les6_optisch/l6_s04_spiraal.jpg" },
   { v: "Draait een cd aan de buitenkant sneller of trager dan aan de binnenkant?", a: "Trager.", o: "Een cd lezen met licht",
@@ -65,6 +67,8 @@ const kaarten_IT_deel2_les6 = [
   { v: "Waarvoor staat de R in CD-R, en waarom zeggen we 'een cd branden'?", a: "R = recordable (beschrijfbaar).\n'Branden', omdat de laser de laag kleurstof verhit in plaats van putjes te persen.", o: "CD-R: eenmalig beschrijfbaar",
     uitleg: "Een CD-R kan je 1 keer beschrijven. De schrijflaser verhit de kleurstof (dye): die plek weerkaatst daarna minder licht, zoals een pit. Wat gebrand is, blijft gebrand: je kan het niet meer wissen.\n\nDaarom heet het 'een cd branden'. Een gebrande plek weerkaatst slecht, net zoals een putje op een geperste cd. De speler ziet dus hetzelfde verschil tussen 1 en 0." },
 
+  { v: "Juist of fout? Een CD-R kan je meerdere keren herschrijven.", a: "Fout.", o: "CD-R: eenmalig beschrijfbaar", examen: true,
+    uitleg: "Een CD-R schrijf je één keer. Een CD-RW is herschrijfbaar." },
   // ===== CD-RW: herschrijfbaar (slide 7) =====
   { v: "Wanneer werd de cd uitgebreid voor read/write (herschrijfbaar)?", a: "Midden jaren 90.", o: "CD-RW: herschrijfbaar" },
   { v: "Volgens welk principe werkt een CD-RW?", a: "Phase change (fasewisseling).", o: "CD-RW: herschrijfbaar",
@@ -104,6 +108,9 @@ const kaarten_IT_deel2_les6 = [
   { v: "Wat betekenen hogere track density en linear density bij de dvd?", a: "Track density: de sporen liggen dichter naast elkaar (meer sporen per cm).\nLinear density: de pits en lands liggen dichter na elkaar in het spoor (meer bits per cm spoor).", o: "De dvd",
     uitleg: "Omdat de pits en lands van een dvd kleiner zijn dan bij de cd, kan de dvd beide verhogen. Daardoor past er 4,7 GB op een dvd tegenover 700 MB op een cd, op een schijf met dezelfde afmetingen.\nDe afstand tussen twee sporen heet de track pitch: 1,6 micron bij de cd, 0,74 micron bij de dvd." },
 
+  { v: "De opslagcapaciteit van een DVD-5 is …\na) 1,4 GB\nb) 4,7 GB\nc) 8,5 GB\nd) 9,5 GB", a: "b) 4,7 GB.", o: "De dvd", examen: true,
+    uitleg: "DVD-5 = 1 kant, 1 laag: 4,7 GB.\nDVD-9 = 1 kant, 2 lagen (dual layer): 8,5 GB.\nHet getal in de naam is een afgeronde capaciteit (5 voor 4,7 en 9 voor 8,5)." },
+  { v: "Wat is de capaciteit van een dual layer dvd (DVD-9)?\na) 4,7 GB\nb) 8,5 GB\nc) 9,4 GB\nd) 25 GB", a: "b) 8,5 GB.", o: "De dvd", examen: true },
   // ===== DVD: regiocodes (slide 10) =====
   { v: "Waarvoor werden dvd's vooral gebruikt?", a: "Voor films.", o: "DVD: regiocodes" },
   { v: "Waarom kreeg een dvd een regiocode?", a: "Films kwamen niet overal tegelijk uit.", o: "DVD: regiocodes",
@@ -130,6 +137,7 @@ const kaarten_IT_deel2_les6 = [
   { v: "Wat is track pitch, en hoeveel mm is 1 micron?", a: "Track pitch: de afstand tussen twee sporen die naast elkaar liggen.\n1 micron = 0,001 mm (een duizendste millimeter).", o: "Kortere golflengte, meer data",
     uitleg: "Track pitch: cd 1,6 micron, dvd 0,74 micron, Blu-ray 0,32 micron.\n\nHoe korter de golflengte van de laser, hoe kleiner de lichtvlek. Met een kleinere lichtvlek kan je de sporen dichter bij elkaar leggen: kleinere track pitch, dus meer data op dezelfde schijf.\n\nDe naam Blu-ray komt van de blauwe laser (blue ray) van 405 nm." },
 
+  { v: "Waarom past er op een Blu-ray meer data dan op een dvd?\na) De schijf is groter.\nb) De laser heeft een kortere golflengte, zodat de putjes kleiner en dichter bij elkaar kunnen.\nc) De schijf draait sneller.\nd) De data wordt gecomprimeerd.", a: "b) Een kortere golflengte: kleinere putjes, dichter bij elkaar.", o: "Kortere golflengte, meer data", examen: true },
   // ===== Blu-ray: opkomst en vandaag (slide 13) =====
   { v: "Waarom waren Blu-ray-spelers eerst duur?", a: "De blauwe laser was nieuw en schaars.", o: "Blu-ray: opkomst en vandaag" },
   { v: "Hoe komen films en software vandaag vooral bij ons?", a: "Via streaming en downloads.", o: "Blu-ray: opkomst en vandaag",
@@ -222,6 +230,8 @@ const kaarten_IT_deel2_les6 = [
   { v: "Geef 4 toepassingen van EPROM (vroeger en nu).", a: "- de BIOS van computers uit de jaren 80–90\n- ontwikkeling en testen van firmware (wissen en opnieuw proberen)\n- oude industriële apparatuur\n- vandaag grotendeels vervangen door flash", o: "EPROM: wissen met uv-licht", extra: true,
     uitleg: "Firmware = de vaste software in een toestel, die het toestel aanstuurt.\n\nFlash nam de plaats van EPROM in: je kan flash elektrisch wissen, in het toestel zelf, zonder uv-lamp." },
 
+  { v: "Hoe wis je een EPROM?\na) Elektrisch\nb) Met uv-licht\nc) Met een magneet\nd) Je kan ze niet wissen", a: "b) Met uv-licht.", o: "EPROM: wissen met uv-licht", examen: true,
+    uitleg: "Een EEPROM (en flash) wis je elektrisch." },
   // ===== EEPROM: elektrisch wissen (slide 18) =====
   { v: "Vergelijk flash EEPROM en full-featured EEPROM: wissen, kostprijs, ruimte op de chip en erase cycles.", a: "", o: "EEPROM: elektrisch wissen",
     tabel: [["", "Flash EEPROM", "Full-featured EEPROM"], ["Wissen", "per blok", "per byte"], ["Kostprijs", "goedkoop", "duurder"], ["Ruimte op de chip", "compact", "2,5x meer ruimte"], ["Erase cycles", "minder", "veel meer"]],
@@ -415,6 +425,7 @@ const kaarten_IT_deel2_les6 = [
   { v: "Wat is passieve koeling bij een U.2-SSD?", a: "Koeling zonder ventilator, via een metalen behuizing met koelribben.", o: "U.2: SSD's voor servers",
     uitleg: "De metalen behuizing neemt de warmte van de chips op en geeft ze via de ribben af aan de lucht. Er draait niets: daarom 'passief'.\n\nU.2-SSD's zijn snel (PCIe) en worden daardoor warm; in servers zorgt de luchtstroom van de serverventilatoren voor de rest.\n\nEen U.2-SSD ziet eruit als een 2,5 inch SSD, maar is dikker en zit in een metalen behuizing met koelribben. Die ribben voeren de warmte af zonder ventilator: dat heet passieve koeling." },
 
+  { v: "Welke form factor gebruikt men vooral voor SSD's in servers?\na) M.2\nb) U.2\nc) 3,5 inch\nd) mSATA", a: "b) U.2.", o: "U.2: SSD's voor servers", examen: true },
   // ===== Form factors vergeleken (slide 27) =====
   { v: "Vergelijk de 4 vormen van SSD: interface, kabels en waar je ze vindt.", a: "", o: "Form factors vergeleken",
     tabel: [["Form factor", "Interface", "Kabels", "Waar je het vindt"], ["2,5 inch", "SATA", "ja, data en stroom", "desktop en laptop, vervangt een 2,5 inch harde schijf"], ["M.2", "SATA of PCIe (NVMe)", "nee, op het moederbord", "laptop en desktop"], ["U.2", "PCIe", "ja", "werkstations en servers"], ["PCIe add-in card", "PCIe", "nee, in een PCIe-slot", "desktop en servers"]],

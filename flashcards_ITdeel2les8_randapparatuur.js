@@ -145,6 +145,8 @@ const kaarten_IT_deel2_les8 = [
   { v: "Wat toont de foto bij de optische muis?", a: "De rood verlichte onderkant van een optische muis met de ovale opening en het lensje.", o: "Muis: optische muizen", img: "afbeeldingen/ITdeel2les8_randapparatuur/l8_s11_optische_muis.jpg",
     uitleg: "Wat zie je op de afbeelding? De foto toont de onderkant van een optische muis van heel dichtbij, fel rood verlicht. In het midden zie je een ovale opening; daardoor schijnt het rode LED-licht naar buiten, en het weerkaatste licht komt erdoor terug naar de sensor. In het midden van die opening zie je een klein glanzend lensje." },
 
+  { v: "Een moderne optische muis …\na) detecteert beweging door het magnetische veld te meten.\nb) maakt minuscule fotootjes met een CMOS-sensor en vergelijkt die.\nc) meet de kracht van de gereflecteerde straal.\nd) zet licht met een warmtegevoelige sensor om in beweging.", a: "b) Ze maakt minuscule fotootjes met een CMOS-sensor en vergelijkt die.", o: "Muis: optische muizen", examen: true,
+    uitleg: "De led of laser verlicht het oppervlak, de CMOS-sensor neemt heel snel na elkaar foto's, en een chip vergelijkt opeenvolgende foto's om de beweging te berekenen.\nEr is geen magnetisch veld of warmtesensor in een optische muis." },
   // ===== Muis: RSI (slide 12) =====
   { v: "Waarvoor staat RSI?", a: "Repetitive Strain Injury.", o: "Muis: RSI",
     uitleg: "RSI staat voor Repetitive Strain Injury: letsel door herhaalde belasting. Het zijn klachten aan de handen, polsen, armen, nek en schouders (pijn, tintelingen, stijfheid, krachtverlies) die ontstaan doordat je telkens dezelfde kleine beweging herhaalt, vaak in een slechte houding. Bij computerwerk komt dat door urenlang typen en met de muis werken." },
@@ -368,6 +370,8 @@ const kaarten_IT_deel2_les8 = [
   { v: "Hoeveel keer zoveel pixels krijg je als een beeld dubbel zo hoog en dubbel zo breed wordt?", a: "Vier keer zoveel.", o: "Scherm: hoeveel pixels?",
     uitleg: "Pixels = breedte x hoogte. Verdubbel je beide, dan vermenigvuldig je met 2 x 2 = 4.\nVoorbeeld: 1920 x 1080 = 2,1 MP, en 3840 x 2160 = 8,3 MP." },
 
+  { v: "Hoeveel pixels heeft een Full HD-scherm (1920 × 1080)?", a: "2 073 600 pixels, ongeveer 2 megapixel.", o: "Scherm: hoeveel pixels?", examen: true,
+    uitleg: "1920 × 1080 = 2 073 600." },
   // ===== Scherm: resoluties vergeleken (slide 17) =====
   { v: "Geef van de resoluties 4K tot 720p de resolutie, de beeldverhouding en het aantal pixels.", a: "", o: "Scherm: resoluties vergeleken",
     tabel: [["Naam", "Resolutie", "Verhouding", "Pixels"], ["4K", "3840x2160", "16:9", "8 294 400 (8,29 MP)"], ["1600p", "2560x1600", "16:10", "4 096 000 (4,09 MP)"], ["1440p", "2560x1440", "16:9", "3 686 400 (3,69 MP)"], ["1200p", "1920x1200", "16:10", "2 304 000 (2,3 MP)"], ["1080p", "1920x1080", "16:9", "2 073 600 (2,07 MP)"], ["900p", "1600x900", "16:9", "1 440 000 (1,44 MP)"], ["800p", "1280x800", "16:10", "1 024 000 (1,02 MP)"], ["720p", "1280x720", "16:9", "921 600 (0,92 MP)"]],
@@ -412,6 +416,7 @@ const kaarten_IT_deel2_les8 = [
     uitleg: "Bij IPS oogt zwart eerder donkergrijs, omdat er meer licht van de backlight doorlekt." },
   { v: "IPS of VA: welk paneel heeft de beste kleurweergave en kijkhoek?", a: "IPS (in-plane switching).", o: "Scherm: paneeltypes bij LCD",
     uitleg: "IPS: sterk in kleurweergave en brede viewing angle, zwakker in contrast." },
+  { v: "Welk LCD-paneeltype heeft de beste kijkhoeken en kleuren?\na) TN\nb) IPS\nc) VA", a: "b) IPS.", o: "Scherm: paneeltypes bij LCD", examen: true },
   { v: "Waarvoor staat OLED, en hoe maakt een OLED-scherm licht?", a: "OLED = organic light-emitting diode. Elke pixel geeft zelf licht: er is geen backlight.", o: "Scherm: OLED en QLED",
     uitleg: "Omdat elke pixel zelf licht geeft, kan een pixel ook volledig uit. Dat geeft echt zwart.\nOrganic = de lichtgevende laag is gemaakt van organische (koolstof)verbindingen." },
   { v: "Wat zijn de sterke en zwakke punten van OLED?", a: "Sterk: echt zwart, zeer hoog contrast, zeer snel.\nZwakker: duurder, en vaste beelden geven burn-in.", o: "Scherm: OLED en QLED",
@@ -427,6 +432,8 @@ const kaarten_IT_deel2_les8 = [
   { v: "OLED of QLED: welk scherm geeft echt zwart, en welk heeft geen burn-in?", a: "Echt zwart: OLED.\nGeen burn-in: QLED.", o: "Scherm: OLED en QLED",
     uitleg: "OLED-pixels kunnen volledig uit, maar slijten. QLED heeft een backlight, dus nooit echt zwart, maar het slijt niet." },
 
+  { v: "Juist of fout? Een OLED-scherm heeft geen achtergrondverlichting nodig.", a: "Juist.", o: "Scherm: OLED en QLED", examen: true,
+    uitleg: "Elke pixel geeft zelf licht. Daarom is zwart echt zwart." },
   // ===== Projector (slide 18) =====
   { v: "Welke 3 projectortechnologieën bespreekt de cursus?", a: "DLP-beamer, LCD-beamer en LED-beamer.", o: "Projector",
     uitleg: "Een LED-beamer is eigenlijk geen aparte beeldtechniek: hij gebruikt DLP- of LCD-technologie, maar vervangt de traditionele beamerlamp door LED's. Het voordeel: een LED kan tot 20 000 uren werken, terwijl een klassieke lamp maar enkele duizenden uren meegaat en duur is om te vervangen (zie slide 14). Een LED-beamer is ook zuiniger en wordt minder warm." },
@@ -679,6 +686,10 @@ const kaarten_IT_deel2_les8 = [
   { v: "Wat gebeurt er met de lading van de drum waar de laser komt?", a: "Daar verdwijnt de negatieve lading.", o: "Printer: laserprinter in 7 stappen", imgAntwoord: "afbeeldingen/ITdeel2les8_randapparatuur/l8n_s19_laser.jpg",
     uitleg: "Bij conditioning krijgt de hele drum een negatieve lading. Waar de laser schijnt (de letters en afbeeldingen), verdwijnt die lading. Daar blijft bij developing de toner kleven." },
 
+  { v: "Hoe heet de stap waarin een laserprinter de toner op het papier fixeert door hoge temperatuur?\na) Conditioning\nb) Writing\nc) Developing\nd) Fusing\ne) Geen van bovenstaande", a: "d) Fusing.", o: "Printer: laserprinter in 7 stappen", examen: true,
+    uitleg: "De 7 stappen: cleaning, erasing, conditioning, writing, developing, transferring, fusing.\nBij fusing smelten verwarmde rollen de toner vast in het papier. Daarom komt een afdruk warm uit een laserprinter." },
+  { v: "Welke stap van de laserprinter komt direct na conditioning?\na) Cleaning\nb) Writing\nc) Developing\nd) Fusing", a: "b) Writing.", o: "Printer: laserprinter in 7 stappen", examen: true,
+    uitleg: "Cleaning, erasing, conditioning, writing, developing, transferring, fusing." },
   // ===== Stroomvoorziening (slide 23) =====
   { v: "Wat gebeurt er met het RAM-geheugen als de stroom wegvalt?", a: "Het verliest zijn inhoud.", o: "Stroomvoorziening",
     uitleg: "Het RAM-geheugen verliest zijn inhoud: RAM is vluchtig (zie Basisbegrippen). Alles wat in het werkgeheugen stond, is weg." },
@@ -723,6 +734,8 @@ const kaarten_IT_deel2_les8 = [
     uitleg: "Wat zie je op de afbeelding? Rechtsonder een foto van een UPS: een donkergrijze, rechthoekige kast die op de grond staat, met vooraan een klein schermpje en knoppen om de status (bv. batterijniveau) te zien." },
   { v: "Hoe lang levert een UPS volgens de nieuwe cursus stroom, en waarvoor is dat genoeg?", a: "Enkele minuten: genoeg om netjes af te sluiten.", o: "Stroomvoorziening",
     uitleg: "UPS = Uninterruptible Power Supply: een toestel met een batterij dat stroom blijft geven als het net uitvalt.\nIn die enkele minuten kan je alles opslaan en de computer of server netjes afsluiten, zodat er geen data verloren gaat.\nGrote serverparken hebben soms ook een dieselgenerator: de UPS overbrugt de eerste minuten tot de generator draait." },
+  { v: "Juist of fout? Het doel van een UPS is stroomstoten opvangen en servers een (korte) tijd van stroom voorzien bij een stroomuitval.", a: "Juist.", o: "Stroomvoorziening", examen: true,
+    uitleg: "Een UPS levert met een batterij enkele minuten stroom, genoeg om netjes af te sluiten of tot een generator start.\nDe cursus zegt ook dat de stroomvoorziening spikes (korte stroompieken) moet opvangen; een UPS doet dat meestal mee.\nOpgelet: in jouw cursus staat bij de UPS enkel de batterij vermeld." },
 ];
 
 kaarten_IT_deel2_les8.structuur = [

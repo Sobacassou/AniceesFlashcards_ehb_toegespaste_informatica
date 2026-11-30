@@ -23,6 +23,8 @@ const kaarten_IT_deel1_les1 = [
     uitleg: "Tip: schrijf de positiewaarden 16 8 4 2 1 boven de bits en tel op waar een 1 staat." },
   { v: "Waarom is binair een goed formaat voor computers?", a: "Er zijn maar twee waarden: 0 → 0V en 1 → 5V.", o: "Binair",
     uitleg: "Een bit is als een schakelaar: aan of uit. Twee toestanden zijn makkelijk en betrouwbaar te onderscheiden." },
+  { v: "Zet 200 (dec) om naar binair. Geef de berekening.", a: "11001000.", o: "Binair", examen: true,
+    uitleg: "200 = 128 + 64 + 8.\nPosities: 128 (1), 64 (1), 32 (0), 16 (0), 8 (1), 4 (0), 2 (0), 1 (0) = 1100 1000." },
   // ===== Hexadecimaal =====
   { v: "Wat is het grondtal van het hexadecimale talstelsel en welke symbolen gebruikt het?", a: "Grondtal 16. Tellen: 0,1,2,3,4,5,6,7,8,9,A,B,C,D,E,F.", o: "Hexadecimaal",
     uitleg: "A=10, B=11, C=12, D=13, E=14, F=15. Je schrijft soms 0x vooraan (0x1A5B) of 'hex' erachter. Achtergrond bij deze slide: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Eén hexcijfer = precies 4 bits, daarom is hex een korte schrijfwijze voor binair. Het MAC-adres (het unieke adres van een netwerkkaart) is 48 bits; in hex zijn dat maar 12 tekens." },
@@ -32,6 +34,8 @@ const kaarten_IT_deel1_les1 = [
     uitleg: "Elk hexcijfer vervangt 4 bits: 16 bits = 4 hexcijfers." },
   { v: "Zet 2F (hex) om naar binair en naar decimaal.", a: "Binair: 0010 1111\nDecimaal: 2 × 16 + 15 = 47", o: "Hexadecimaal",
     uitleg: "Naar binair: elk hexcijfer wordt 4 bits (2 = 0010, F = 1111). Naar decimaal: elk cijfer × zijn positiewaarde (16¹ = 16, 16⁰ = 1). F = 15." },
+  { v: "Zet 3A7 (hex) om naar decimaal. Geef de berekening.", a: "935.", o: "Hexadecimaal", examen: true,
+    uitleg: "3 × 256 = 768\nA = 10 → 10 × 16 = 160\n7 × 1 = 7\n768 + 160 + 7 = 935" },
   // ===== Relatie tussen binaire en hexadecimale schrijfwijze =====
   { v: "Maak een relatietabel decimaal – binair – hexadecimaal (0 tot 15).", a: "0 = 0000 = 0\n1 = 0001 = 1\n2 = 0010 = 2\n3 = 0011 = 3\n4 = 0100 = 4\n5 = 0101 = 5\n6 = 0110 = 6\n7 = 0111 = 7\n8 = 1000 = 8\n9 = 1001 = 9\n10 = 1010 = A\n11 = 1011 = B\n12 = 1100 = C\n13 = 1101 = D\n14 = 1110 = E\n15 = 1111 = F", o: "Relatie tussen binaire en hexadecimale schrijfwijze",
     uitleg: "De cursus toont 0 tot 4 en 13 = 1101 = D; hier staat de volledige tabel. Ken je deze 16 rijen, dan zet je elke nibble meteen om. Ezelsbruggetje: 1010 = A (10), 1111 = F (15). Uit je eigen nota's: Deze vraag stond in je eigen vragenlijst ('Maak een relatietabel decimaal-binair-hexadecimaal'). Achtergrond bij deze slide: Groepeer van RECHTS naar links per 4 bits; het laatste groepje links vul je aan met nullen (1 = 0001)." },
@@ -70,7 +74,7 @@ const kaarten_IT_deel1_les1 = [
     uitleg: "Uitwerking: 2872 − 2048 = 824; − 512 = 312; − 256 = 56; − 32 = 24; − 16 = 8; − 8 = 0. Enen op 2048, 512, 256, 32, 16, 8." },
   { v: "Zet 100101 (bin) om naar decimaal.", a: "37", o: "Oefeningen omzetten",
     uitleg: "Uitwerking: 32 + 4 + 1 = 37." },
-  { v: "Zet 1001001 (bin) om naar decimaal. Geef de berekening.", a: "64 + 8 + 1 = 73", o: "Oefeningen omzetten",
+  { v: "Zet 1001001 (bin) om naar decimaal. Geef de berekening.", a: "64 + 8 + 1 = 73", o: "Oefeningen omzetten", examen: true,
     uitleg: "Dit is vraag 1c van het voorbeeldexamen. Zet de positiewaarden boven de bits, van rechts beginnen: 1001001 → 64 32 16 8 4 2 1 → enen op 64, 8 en 1. Tel enkel de waarden op waar een 1 staat." },
   // ===== Conversietabel hexadecimale getallen =====
   { v: "Wat zijn de machten van 16 voor posities 1 tot 8 in de conversietabel?", a: "Positie 1: 16^0 = 1\nPositie 2: 16^1 = 16\nPositie 3: 16^2 = 256\nPositie 4: 16^3 = 4096\nPositie 5: 16^4 = 65536\nPositie 6: 16^5 = 1048576\nPositie 7: 16^6 = 16777216\nPositie 8: 16^7 = 268435456", o: "Conversietabel hexadecimale getallen",
@@ -87,7 +91,7 @@ const kaarten_IT_deel1_les1 = [
     uitleg: "Controle: 49152 + 768 + 80 + 0 = 50000. Vergeet geen 0 te noteren als er op een positie niets past." },
   { v: "Zet FF (hex) om naar decimaal met de conversietabel.", a: "F op positie 2 = 240, F op positie 1 = 15 → 240 + 15 = 255.", o: "Conversietabel hexadecimale getallen",
     uitleg: "FF = 1111 1111 = het grootste getal in één byte (unsigned)." },
-  { v: "Zet 1356 (dec) om naar hexadecimaal. Geef de berekening.", a: "1356 : 256 → 5 (5 × 256 = 1280), rest 76\n76 : 16 → 4 (4 × 16 = 64), rest 12\n12 → C\nResultaat: 54C (hex)", o: "Conversietabel hexadecimale getallen",
+  { v: "Zet 1356 (dec) om naar hexadecimaal. Geef de berekening.", a: "1356 : 256 → 5 (5 × 256 = 1280), rest 76\n76 : 16 → 4 (4 × 16 = 64), rest 12\n12 → C\nResultaat: 54C (hex)", o: "Conversietabel hexadecimale getallen", examen: true,
     uitleg: "Dit is vraag 1a van het voorbeeldexamen. Met de conversietabel hexadecimaal: zoek op positie 3 (16² = 256) de grootste waarde die past (5 → 1280), dan op positie 2 (16) (4 → 64), en de rest (12 = C) op positie 1. Controle: 5×256 + 4×16 + 12 = 1280 + 64 + 12 = 1356. Andere manier: eerst naar binair (10101001100) en dan per 4 bits: 0101 0100 1100 = 5 4 C." },
   // ===== Bits, bytes, nibbles, … =====
   { v: "Wat is een bit?", a: "Een elementje dat 0 of 1 kan zijn (cfr. schakelaar: aan of uit).", o: "Bits, bytes, nibbles, …",
@@ -179,7 +183,7 @@ const kaarten_IT_deel1_les1 = [
     uitleg: "Daardoor kan dezelfde opteller ook aftrekken (zie hoofdstuk 3)." },
   { v: "Stel −20 voor in 8-bit 2's complement.", a: "+20 = 00010100 → omkeren: 11101011 → +1: 11101100.", o: "1's en 2's complement",
     uitleg: "Terugrekenen: MSB is 1 → negatief; opnieuw 2's complement nemen: 00010011 + 1 = 00010100 = 20 → −20." },
-  { v: "Geef de 2's complement notatie (1 byte) van -11 en van 15.", a: "15 = 00001111 (positief: gewoon binair, MSB = 0)\n-11: 11 = 00001011 → alle bits omkeren: 11110100 → +1: 11110101", o: "1's en 2's complement",
+  { v: "Geef de 2's complement notatie (1 byte) van -11 en van 15.", a: "15 = 00001111 (positief: gewoon binair, MSB = 0)\n-11: 11 = 00001011 → alle bits omkeren: 11110100 → +1: 11110101", o: "1's en 2's complement", examen: true,
     uitleg: "Dit is vraag 1b van het voorbeeldexamen. Valkuil: bij een POSITIEF getal doe je niets speciaals, je schrijft het gewoon binair met een 0 vooraan. Enkel bij een negatief getal keer je de bits om en tel je 1 op. Controle: 00001011 + 11110101 = 1 00000000 → de overdracht links valt weg → 0. Klopt dus: 11 + (-11) = 0." },
   { v: "Wat is het bereik van een byte in 2's complement?\na) -127 tot 127\nb) -128 tot 127\nc) 0 tot 255\nd) -255 tot 255", a: "b) -128 tot 127", o: "1's en 2's complement",
     uitleg: "In 2's complement is er maar één voorstelling van 0, dus gaat er geen waarde verloren: 256 patronen = 128 negatieve getallen (-128 tot -1) + 0 + 127 positieve. a) is het bereik met de gewone tekenbit (met twee nullen), c) is unsigned." },
@@ -203,6 +207,10 @@ const kaarten_IT_deel1_les1 = [
     uitleg: "9 = 00001001.\n4 = 00000100, omkeren 11111011, 1 optellen 11111100 (= −4).\nOptellen: 00001001 + 11111100 = 1 00000101.\nDe 9de bit links valt weg: 00000101 = 5." },
   { v: "Hoe stel je −1 voor in 8-bit 2's complement?", a: "11111111", o: "1's en 2's complement", oefening: true, extra: true,
     uitleg: "1 = 00000001.\nOmkeren: 11111110.\n1 optellen: 11111111.\nControle met de MSB: −128 + 127 = −1." },
+  { v: "Geef de 2's complement notatie (1 byte) van -1 en van -128.", a: "-1 = 11111111\n-128 = 10000000", o: "1's en 2's complement", examen: true,
+    uitleg: "-1: 1 = 00000001, omkeren = 11111110, +1 = 11111111.\n-128: 128 = 10000000, omkeren = 01111111, +1 = 10000000.\n-128 is het kleinste getal dat in 1 byte past." },
+  { v: "Juist of fout? Met 8 bits in 2's complement kan je de getallen van -128 tot en met 127 voorstellen.", a: "Juist.", o: "1's en 2's complement", examen: true,
+    uitleg: "Er zijn 256 combinaties: 128 negatieve (-128 tot -1), de 0 en 127 positieve. Er is maar één 0, dus het negatieve bereik is één groter." },
   // ===== Floating point: kommagetallen =====
   { v: "Waarom is een komma op een vaste plaats niet ideaal?", a: "Omdat je een groot bereik nodig hebt (bv. massa Jupiter 1.902 x 10^27 kg en rustmassa elektron 9.905 x 10^-31 kg): met een vaste komma heb je ofwel te weinig cijfers voor de komma, ofwel te weinig erna.", o: "Floating point: kommagetallen",
     uitleg: "Om beide getallen met een vaste komma te bewaren heb je meer dan 58 cijfers nodig. Achtergrond bij deze slide: Floating point werkt zoals de wetenschappelijke notatie (6,02 × 10^23), maar met grondtal 2: 1,xxx × 2^n. De standaard heet IEEE 754. De slide zegt niet hoe de bits verdeeld zijn; dat komt uit je eigen nota's." },
@@ -228,12 +236,14 @@ const kaarten_IT_deel1_les1 = [
     uitleg: "Nagerekend: klopt. Uit je eigen nota's: Uitgewerkt in je samenvatting." },
   { v: "Zet 0 10000001 01000000000000000000000 terug om naar decimaal.", a: "Tekenbit 0 = positief; exponent 10000001 = 129 − 127 = 2; impliciete 1 terugzetten: 1.01; × 2^2 = komma 2 plaatsen naar rechts: 101; 101 = 5 → +5.", o: "Floating point: kommagetallen",
     uitleg: "Altijd eerst de bias aftrekken en de verborgen 1 terugzetten. Uit je eigen nota's: 'Het omgekeerde proces' uit je samenvatting." },
-  { v: "Verklaar de begrippen mantisse, tekenbit en exponent zoals ze gebruikt worden in de floating point standaard (IEEE).", a: "Tekenbit: 1 bit die zegt of het getal positief (0) of negatief (1) is.\nExponent: zegt hoeveel plaatsen de komma moet opschuiven (de macht van 2); bij 32 bits: 8 bits, opgeslagen met een bias van 127.\nMantisse: de betekenisvolle cijfers van het getal, alles ná de komma van de genormaliseerde vorm 1,xxx (23 bits bij 32-bit).", o: "Floating point: kommagetallen",
+  { v: "Verklaar de begrippen mantisse, tekenbit en exponent zoals ze gebruikt worden in de floating point standaard (IEEE).", a: "Tekenbit: 1 bit die zegt of het getal positief (0) of negatief (1) is.\nExponent: zegt hoeveel plaatsen de komma moet opschuiven (de macht van 2); bij 32 bits: 8 bits, opgeslagen met een bias van 127.\nMantisse: de betekenisvolle cijfers van het getal, alles ná de komma van de genormaliseerde vorm 1,xxx (23 bits bij 32-bit).", o: "Floating point: kommagetallen", examen: true,
     uitleg: "Dit is vraag 2 van het voorbeeldexamen. Vergelijk met de wetenschappelijke notatie: -1,5 × 10³ → teken = -, cijfers (mantisse) = 1,5, exponent = 3. Bij floating point is het grondtal 2: getal = (-1)^teken × 1,mantisse × 2^(exponent − 127). De '1,' voor de komma wordt niet opgeslagen (verborgen bit)." },
   { v: "Zet +12 om naar 32-bit floating point.", a: "12 = 1100 = 1.100 × 2³\nTekenbit: 0\nExponent: 3 + 127 = 130 = 10000010\nMantisse: 10000000000000000000000\nResultaat: 0 10000010 10000000000000000000000", o: "Floating point: kommagetallen",
     uitleg: "Stappenplan: (1) binair, (2) normaliseren tot 1,xxx × 2ⁿ, (3) mantisse = alles na de komma, aangevuld tot 23 bits, (4) exponent = n + 127 in 8 bits, (5) tekenbit. Hier moest de komma 3 plaatsen naar links (1100, → 1,100), dus n = 3." },
   { v: "Welk decimaal getal stelt 1 10000010 01100000000000000000000 (32-bit floating point) voor?", a: "-11", o: "Floating point: kommagetallen",
     uitleg: "Tekenbit 1 → negatief. Exponent 10000010 = 130 → 130 − 127 = 3. Verborgen 1 terugzetten: 1,011. × 2³ = komma 3 plaatsen naar rechts: 1011 = 8 + 2 + 1 = 11. Met het teken: -11." },
+  { v: "Hoeveel bits gebruikt een 32-bit floating point getal voor de exponent?\na) 1\nb) 8\nc) 23\nd) 32", a: "b) 8.", o: "Floating point: kommagetallen", examen: true,
+    uitleg: "Tekenbit 1 bit, exponent 8 bits, mantisse 23 bits: samen 32 bits." },
   // ===== Kommagetallen in het binaire talstelsel =====
   { v: "Kan elk decimaal kommagetal exact binair voorgesteld worden? Geef het voorbeeld.", a: "Nee. Sommige getallen uit het decimale talstelsel kunnen niet exact voorgesteld worden, bv. 0,1 (dec) = 0,000110011001100… (bin), een oneindig herhalend patroon.", o: "Kommagetallen in het binaire talstelsel",
     uitleg: "Binair kan alleen getallen exact voorstellen die opgebouwd zijn uit 1/2, 1/4, 1/8, … Daarom geeft 0,1 + 0,2 in veel programmeertalen 0,30000000000000004. LET OP: Op de slide staat 0,1 = 0,0011001100…; dat is fout (dat is 0,2). Juist is 0,000110011001100… Nagerekend met de computer. Achtergrond bij deze slide: De conversietabel in de cursus heeft posities ná de komma, dus kommagetallen horen er wellicht bij; vraag het na bij je lector. LET OP: het voorbeeld op de slide is fout. 0,0011001100… is 0,2. Juist: 0,1 = 0,000110011001100… (nagerekend)." },
@@ -258,6 +268,8 @@ const kaarten_IT_deel1_les1 = [
     uitleg: "De grenzen zijn -10^+99, -10^-99, 0, +10^-99 en +10^+99." },
   { v: "Benoem de zones 1 tot 6 op deze getallenas.", a: "1. Negatieve overloop (overflow)\n2. Voorstelbare negatieve getallen\n3. Negatieve onderloop (underflow)\n4. Positieve onderloop (underflow)\n5. Voorstelbare positieve getallen\n6. Positieve overloop (overflow)", o: "Overflow en underflow", img: "afbeeldingen/ITdeel1les1_talstelsels/i1_s26_overflow_vraag.png", imgAntwoord: "afbeeldingen/ITdeel1les1_talstelsels/i1_s26_overflow.png",
     uitleg: "De grenzen in het voorbeeld zijn -10⁺⁹⁹, -10⁻⁹⁹, 0, +10⁻⁹⁹ en +10⁺⁹⁹. Overloop = het getal is te GROOT (helemaal links of rechts, verder dan ±10⁹⁹). Onderloop = het getal ligt te dicht bij 0 om nog voor te stellen (tussen -10⁻⁹⁹ en +10⁻⁹⁹, maar niet 0 zelf). Ezelsbruggetje: 'over' = er overheen, te ver weg; 'onder' = te klein, wegzakken naar 0." },
+  { v: "Juist of fout? Overflow betekent dat het resultaat te groot is om in het aantal beschikbare bits te passen.", a: "Juist.", o: "Overflow en underflow", examen: true,
+    uitleg: "Bv. 200 + 100 = 300 past niet in 1 byte unsigned (max 255). Underflow is het omgekeerde: een getal dat te klein is om nog voor te stellen." },
   // ===== Optellen en aftrekken =====
   { v: "Wat zijn de regels voor binair optellen?", n: 4, a: "0 + 0 = 0\n0 + 1 = 1\n1 + 1 = 10 (schrijf 0, 1 over)\n1 + 1 + 1 = 11 (schrijf 1, 1 over)", o: "Optellen en aftrekken",
     uitleg: "Zelfde als bij het decimale stelsel, maar je 'gaat over' bij 2 in plaats van bij 10. Achtergrond bij deze slide: Regels optellen: 0+0 = 0, 0+1 = 1, 1+1 = 10 (schrijf 0, 1 over), 1+1+1 = 11 (schrijf 1, 1 over). Aftrekken: 0−1 kan niet, dus je leent 1 van de volgende positie (die is daar 2 waard). Beide voorbeelden nagerekend: 699 + 29 = 728 en 41 − 4 = 37." },
@@ -271,6 +283,8 @@ const kaarten_IT_deel1_les1 = [
     uitleg: "Zelfde als decimaal aftrekken, maar opletten bij het lenen van bits: 0 − 1 kan niet, dus je leent 1 van de positie links (die is daar 2 waard). De rode -1 bovenaan toont waar geleend werd. Controle: 101001 = 41, 100 = 4; 41 − 4 = 37 = 100101." },
   { v: "Bereken binair: 1101 + 1011.", a: "11000", o: "Optellen en aftrekken",
     uitleg: "Van rechts naar links: 1+1 = 10 (schrijf 0, 1 over); 0+1+1 = 10 (0, 1 over); 1+0+1 = 10 (0, 1 over); 1+1+1 = 11 (1, 1 over); de laatste overdracht schrijf je vooraan. Controle: 13 + 11 = 24 = 11000." },
+  { v: "Tel binair op: 1011 + 0110. Geef het resultaat.", a: "10001.", o: "Optellen en aftrekken", examen: true,
+    uitleg: "1 + 0 = 1\n1 + 1 = 0, 1 onthouden\n0 + 1 + 1 = 0, 1 onthouden\n1 + 0 + 1 = 0, 1 onthouden\nde laatste 1 komt vooraan: 10001.\nControle: 11 + 6 = 17 = 10001." },
   // ===== Vermenigvuldigen =====
   { v: "Hoe vermenigvuldig je binair?", a: "Net als in het decimale stelsel: met tussenresultaten (staartvermenigvuldiging).", o: "Vermenigvuldigen",
     uitleg: "Voor elke 1 in de vermenigvuldiger schrijf je het eerste getal, telkens één plaats verder naar links, en je telt alles op. Achtergrond bij deze slide: Nagerekend: 22 × 13 = 286 = 100011110. Naar links schuiven is een 0 achteraan toevoegen, zoals × 10 in decimaal." },
@@ -280,7 +294,7 @@ const kaarten_IT_deel1_les1 = [
     uitleg: "Nagerekend: klopt." },
   { v: "Reken deze binaire vermenigvuldiging uit: wat is het resultaat (vak 1)?", a: "100011110", o: "Vermenigvuldigen", img: "afbeeldingen/ITdeel1les1_talstelsels/i1_s29_vermenigvuldigen_vraag.png", imgAntwoord: "afbeeldingen/ITdeel1les1_talstelsels/i1_s29_vermenigvuldigen.png",
     uitleg: "Net als in het decimale stelsel: voor elke bit van de onderste factor (van rechts naar links) schrijf je een tussenresultaat, telkens één plaats verder naar links. Bij een 1 schrijf je de bovenste factor (10110), bij een 0 schrijf je nullen. Daarna tel je alles op. Controle: 10110 = 22, 1101 = 13; 22 × 13 = 286 = 100011110." },
-  { v: "Vermenigvuldig 1001 en 110 in het binaire talstelsel.", a: "110110", o: "Vermenigvuldigen",
+  { v: "Vermenigvuldig 1001 en 110 in het binaire talstelsel.", a: "110110", o: "Vermenigvuldigen", examen: true,
     uitleg: "Dit is vraag 1d van het voorbeeldexamen. Tussenresultaten (van rechts naar links in 110): 0 → 0000, 1 → 1001 (één plaats naar links), 1 → 1001 (twee plaatsen naar links):\n   0000\n  10010\n+100100\n=110110\nControle: 1001 = 9, 110 = 6; 9 × 6 = 54 = 110110 (32 + 16 + 4 + 2)." },
   // ===== Delen =====
   { v: "Hoe deel je binair?", a: "Net als in het decimale stelsel, met een staartdeling.", o: "Delen",
@@ -318,6 +332,8 @@ const kaarten_IT_deel1_les1 = [
     uitleg: "UTF = Unicode Transformation Format." },
   { v: "Hoeveel bytes gebruikt UTF-8?", a: "Van 1 tot 4 bytes per teken (variabele lengte).", o: "Unicode en UTF-8",
     uitleg: "1 byte voor ASCII, 2 voor bv. é, 3 voor de meeste Chinese tekens, 4 voor emoji. Uit je eigen nota's: Deze vraag stond in je vragenlijst ('UTF-8 (hoeveel bytes?)')." },
+  { v: "Welke codering gebruikt 1 tot 4 bytes per teken en is compatibel met ASCII?\na) ASCII\nb) Extended ASCII\nc) UTF-8\nd) Geen van bovenstaande", a: "c) UTF-8.", o: "Unicode en UTF-8", examen: true,
+    uitleg: "ASCII gebruikt 7 bits, Extended ASCII 8 bits (1 byte). UTF-8 gebruikt 1 byte voor de ASCII-tekens en tot 4 bytes voor andere tekens." },
   // ===== Encoding problemen: Mojibake en truncation =====
   { v: "Wat is Mojibake?", a: "Karakterverwarring: tekst opgeslagen in de ene encoding (bijv. UTF-8) maar ingelezen met een andere (bijv. ISO-8859-1). Speciale tekens zoals é, à of € veranderen in onleesbare combinaties zoals Ã©.", o: "Encoding problemen: Mojibake en truncation",
     uitleg: "Het woord komt uit het Japans (ongeveer 'verminkte tekens'). Achtergrond bij deze slide: ISO-8859-1 is een vorm van extended ASCII (West-Europees). 'é' is in UTF-8 2 bytes; lees je die als ISO-8859-1, dan worden het 2 aparte tekens: 'Ã©'." },

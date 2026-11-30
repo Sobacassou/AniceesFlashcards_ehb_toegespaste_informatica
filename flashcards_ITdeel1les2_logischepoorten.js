@@ -77,6 +77,8 @@ const kaarten_IT_deel1_les2 = [
     uitleg: "Herken het symbool: AND-vorm (D-vorm) MET een bolletje aan de uitgang. NAND = Not AND: het omgekeerde van AND. De uitgang is enkel 0 als beide ingangen 1 zijn." },
   { v: "Een AND-poort gevolgd door een NOT-poort: wat is de uitgang (vak 1), en welke poort is dit samen?", a: "Uitgang: NOT(A.B) = Ā + B̄ → samen is dit een NAND-poort.", o: "NAND-poort", img: "afbeeldingen/ITdeel1les2_logischepoorten/i2_s09_nand_opbouw_vraag.png", imgAntwoord: "afbeeldingen/ITdeel1les2_logischepoorten/i2_s09_nand_opbouw.png",
     uitleg: "Eerst geeft de AND A.B, daarna keert de NOT alles om. Dat Ā + B̄ hetzelfde is, is een wet van De Morgan: 'breek de streep, verander het teken' (de . wordt een +)." },
+  { v: "Wat is de uitgang van een NAND-poort als A = 1 en B = 1?\na) 0\nb) 1", a: "a) 0.", o: "NAND-poort", examen: true,
+    uitleg: "NAND = NOT AND. 1 AND 1 = 1, NOT 1 = 0. Een NAND geeft enkel 0 als alle ingangen 1 zijn." },
   // ===== NOR-poort =====
   { v: "Geef de schakeling van de NOR-poort.", a: "Een OR-poort gevolgd door een NOT-poort.", o: "NOR-poort", imgAntwoord: "afbeeldingen/ITdeel1les2_logischepoorten/i2_s10_nor_opbouw.png",
     uitleg: "Eerst geeft de OR-poort A+B, daarna keert de NOT-poort dat om. NOR = Not OR." },
@@ -94,6 +96,10 @@ const kaarten_IT_deel1_les2 = [
     uitleg: "NOR = NOT(A+B): de OR is enkel 0 bij 0 en 0, en dat wordt omgekeerd tot 1. NAND is net enkel 0 als beide 1 zijn. XOR geeft 0 bij 0 en 0." },
   { v: "Schrijf met De Morgan anders: NOT(A.B.C) en NOT(A+B+C).", a: "NOT(A.B.C) = Ā + B̄ + C̄\nNOT(A+B+C) = Ā . B̄ . C̄", o: "NOR-poort",
     uitleg: "'Breek de streep, verander het teken': over elke letter komt een eigen streep, en een punt wordt een plus (en omgekeerd). Dat werkt ook met meer dan 2 ingangen." },
+  { v: "Welke poort zie je hier? Geef ook de waarheidstabel (ingangen A en B, uitgang C).", a: "Een NOR-poort.", o: "NOR-poort", examen: true, img: "afbeeldingen/ITexamen/ex_poort.png", tabel: [["A", "B", "C"], ["0", "0", "1"], ["0", "1", "0"], ["1", "0", "0"], ["1", "1", "0"]],
+    uitleg: "Je herkent de NOR-poort aan de gebogen achterkant (zoals OR) en het bolletje aan de uitgang (de NOT erachter).\nNOR = NOT OR: de uitgang is enkel 1 als beide ingangen 0 zijn." },
+  { v: "Juist of fout? Een NOR-poort geeft een 1 als minstens één ingang 1 is.", a: "Fout.", o: "NOR-poort", examen: true,
+    uitleg: "Dat is de OR-poort. Een NOR geeft enkel een 1 als alle ingangen 0 zijn." },
   // ===== XOR-poort =====
   { v: "Geef de schakeling van de XOR-poort.", a: "Twee AND-poorten (A.B̄ en Ā.B) en een OR-poort die ze samenbrengt.", o: "XOR-poort", imgAntwoord: "afbeeldingen/ITdeel1les2_logischepoorten/i2_s11_xor_opbouw.png",
     uitleg: "De omgekeerde ingangen (Ā en B̄) komen van NOT-poorten (de bolletjes). De OR-poort geeft 1 als één van de twee AND-poorten 1 geeft: precies één van A en B is 1." },
@@ -108,6 +114,8 @@ const kaarten_IT_deel1_les2 = [
     uitleg: "De bovenste AND krijgt A en B̄ (A.B̄), de onderste Ā en B (Ā.B); de OR-poort brengt ze samen. Lees: 'A en niet B, of niet A en B' = precies één van beide is 1." },
   { v: "Geef per poort de uitgang voor A = 1 en B = 0:\n• AND\n• OR\n• NAND\n• NOR\n• XOR", a: "• AND → 0\n• OR → 1\n• NAND → 1\n• NOR → 0\n• XOR → 1", o: "XOR-poort",
     uitleg: "AND is enkel 1 als beide 1 zijn; OR is 1 als minstens één 1 is; NAND en NOR zijn telkens het omgekeerde van AND en OR; XOR is 1 omdat de ingangen verschillend zijn." },
+  { v: "Vul de waarheidstabel in van AND, OR, NAND, NOR en XOR voor A, B = 00, 01, 10 en 11.", a: "Zie de tabel.", o: "XOR-poort", examen: true, tabel: [["A B", "AND", "OR", "NAND", "NOR", "XOR"], ["0 0", "0", "0", "1", "1", "0"], ["0 1", "0", "1", "1", "0", "1"], ["1 0", "0", "1", "1", "0", "1"], ["1 1", "1", "1", "0", "0", "0"]],
+    uitleg: "AND: enkel 1 bij 11. OR: 1 zodra er een 1 is. NAND en NOR zijn het omgekeerde van AND en OR. XOR: 1 als de ingangen verschillend zijn." },
   // ===== Productie: alles met NAND of NOR =====
   { v: "Waarom worden NAND- en NOR-poorten het meest als basis gebruikt?", a: "Ze zijn meestal goedkoper te fabriceren dan EN- en OF-poorten.", o: "Productie: alles met NAND of NOR",
     uitleg: "Een fabriek die maar één soort poort hoeft te maken, werkt goedkoper. Achtergrond bij deze slide: Een NAND met twee keer dezelfde ingang is een NOT: NOT(A.A) = Ā. Dan NOT(Ā.B̄) = A + B (De Morgan). Zo maak je OR uit 3 NANDs. 'Computationeel compleet' (ook: universeel) = je kan er elke schakeling mee bouwen." },
@@ -131,6 +139,8 @@ const kaarten_IT_deel1_les2 = [
     uitleg: "+ betekent hier OF: 'A of B is waar' is waar als minstens één van beide waar is. Rekenkundig (bij optellen) is 1 + 1 = 10." },
   { v: "Juist of fout? 1 XOR 1 = 1.", a: "FOUT", o: "Productie: alles met NAND of NOR",
     uitleg: "1 XOR 1 = 0. XOR (exclusieve OF) geeft enkel 1 als de ingangen verschillend zijn. Dat is ook het enige verschil met OR." },
+  { v: "Welke poort is computationeel compleet (je kan er elke schakeling mee maken)?\na) AND\nb) OR\nc) NAND\nd) XOR", a: "c) NAND.", o: "Productie: alles met NAND of NOR", examen: true,
+    uitleg: "Ook NOR is computationeel compleet. Met enkel AND of enkel OR lukt het niet, want je kan er geen NOT mee maken." },
   // ===== Een schakeling lezen =====
   { v: "Moet je een schakeling kunnen tekenen of kunnen lezen?", a: "Je moet zo'n schakeling kunnen lezen. Zelf tekenen hoeft niet meer.", o: "Een schakeling lezen",
     uitleg: "Lezen = de logische uitdrukking uit de tekening halen en omgekeerd herkennen welke poort bij welk deel hoort. Achtergrond bij deze slide: In de tekstversie van de slide verdwijnen de strepen: lees 'A.B + A.C + B+C' als A.B + Ā.C + NOT(B+C). Een bolletje op een INGANG keert enkel die ingang om; een bolletje op de UITGANG keert de hele poort om. Een boogje in een lijn betekent: de lijnen kruisen zonder verbonden te zijn." },

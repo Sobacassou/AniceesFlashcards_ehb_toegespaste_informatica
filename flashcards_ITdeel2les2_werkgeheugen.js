@@ -86,6 +86,8 @@ const kaarten_IT_deel2_les2 = [
   { v: "Bij cyclische toegang…\na) staat de informatie in een vaste volgorde en moet je alles ervoor doorlopen.\nb) hangt de tijd om een woord op te halen praktisch niet af van waar het staat.\nc) is de toegang quasi-onmiddellijk, meestal met roterende onderdelen.\nd) is elke byte apart adresseerbaar.", a: "c) Quasi-onmiddellijk, meestal met roterende onderdelen (bv. een harde schijf).", o: "Toegankelijkheid",
     uitleg: "a) is sequentiële toegang (magneetband). b) en d) horen bij onmiddellijke toegang (RAM). Cyclisch is blokadresseerbaar: blokken van bv. 64 of 512 bytes." },
 
+  { v: "Zet een kruisje: onmiddellijke, sequentiële of cyclische toegang? (1 kruisje per rij)\n• Magnetic tape (magneetband)\n• SSD\n• DDR\n• HDD\n• DVD", a: "Magneetband: sequentieel.\nSSD en DDR: onmiddellijk.\nHDD en DVD: cyclisch.", o: "Toegankelijkheid", examen: true, tabel: [["", "Onmiddellijk", "Sequentieel", "Cyclisch"], ["Magneetband", "", "X", ""], ["SSD", "X", "", ""], ["DDR", "X", "", ""], ["HDD", "", "", "X"], ["DVD", "", "", "X"]],
+    uitleg: "Sequentieel: je moet alles ervoor doorlopen (een band spoelen).\nOnmiddellijk: elk adres is meteen elektronisch bereikbaar (geen bewegende delen: RAM, SSD).\nCyclisch: de schijf draait, je wacht tot het juiste stuk onder de kop of de laser komt (HDD, cd, dvd, Blu-ray)." },
   // ===== Geheugenkarakteristieken › Bestendig of vluchtig (slide 7) =====
   { v: "Wat zijn bestendige geheugens?", a: "Geheugens waarvan de inhoud behouden blijft als de computer uitgeschakeld wordt of de stroom uitvalt.", o: "Bestendig of vluchtig",
     uitleg: "Andere namen: permanent of niet-vluchtig (non-volatile). Voorbeelden: SSD, harde schijf, ROM." },
@@ -104,6 +106,8 @@ const kaarten_IT_deel2_les2 = [
   { v: "Welk van deze geheugens is bestendig (non-volatile)?\na) registers\nb) L2-cache\nc) DDR5-werkgeheugen\nd) SSD\ne) SRAM", a: "d) SSD", o: "Bestendig of vluchtig",
     uitleg: "Registers, cache (SRAM) en werkgeheugen (DRAM) zijn allemaal vluchtig: hun inhoud verdwijnt als de stroom uitvalt. Een SSD, harde schijf, USB-stick, cd/dvd en ROM zijn bestendig." },
 
+  { v: "Zet een kruisje: vluchtig (volatile) of bestendig (non-volatile)?\n• RAM\n• Cache\n• SSD\n• HDD\n• ROM", a: "Vluchtig: RAM, cache.\nBestendig: SSD, HDD, ROM.", o: "Bestendig of vluchtig", examen: true, tabel: [["", "Vluchtig", "Bestendig"], ["RAM", "X", ""], ["Cache", "X", ""], ["SSD", "", "X"], ["HDD", "", "X"], ["ROM", "", "X"]],
+    uitleg: "Vluchtig = de inhoud verdwijnt zonder stroom." },
   // ===== Cachegeheugens › Wat is cache (slide 8–9) =====
   { v: "Waarom zijn cachegeheugens nodig?", a: "De CPU wordt steeds sneller en het werkgeheugen kan die snelheid niet volgen.", o: "Wat is cache?",
     uitleg: "Zonder oplossing zou de processor het grootste deel van de tijd wachten op gegevens uit het trage werkgeheugen. De oplossing is cachegeheugen. Dit is een rechtstreekse aanpak van het von Neumann-knelpunt uit H1." },
@@ -261,6 +265,8 @@ const kaarten_IT_deel2_les2 = [
   { v: "Duid de juiste bewering aan over cachegeheugen:\na) Cachegeheugen is bestendig geheugen dat het vluchtige karakter van het werkgeheugen compenseert.\nb) L1 is het grootste cacheniveau.\nc) Op een multicore-CPU heeft elke core een eigen L1, en wordt de L3 gedeeld door alle cores.\nd) Cache is gemaakt van DRAM, omdat dat goedkoper is.\ne) De processor zoekt eerst in het werkgeheugen en pas daarna in de cache.", a: "c) Elke core heeft een eigen L1 (en L2); de L3 wordt gedeeld.", o: "Level 3 cache",
     uitleg: "a) Cache is vluchtig en dient voor snelheid, niet om data bij te houden. b) Omgekeerd: L1 is de kleinste (en snelste), L3 de grootste. d) Cache is SRAM: duur maar snel. e) Omgekeerd: eerst registers, dan L1, L2, L3, en pas dan het werkgeheugen." },
 
+  { v: "Duid de juiste bewering aan over cachegeheugen op een CPU:\na) Cache vind je enkel op de allersterkste CPU's.\nb) L3 is steeds het kleinste van de 3 levels.\nc) L3 wordt op een multicore CPU gedeeld tussen de cores.\nd) L1 vind je enkel nog op oudere CPU's.\ne) Cache is non-volatile geheugen dat het vluchtige werkgeheugen compenseert.", a: "c) L3 wordt op een multicore CPU gedeeld tussen de cores.", o: "Level 3 cache", examen: true,
+    uitleg: "a) Fout: elke moderne CPU heeft cache.\nb) Fout: L3 is het grootste (en traagste) level; L1 is het kleinste.\nd) Fout: L1 zit in elke core, ook vandaag.\ne) Fout: cache is SRAM, dus vluchtig. Cache dient om de CPU sneller aan data te helpen, niet om data te bewaren zonder stroom." },
   // ===== De geheugenhiërarchie › Piramide (slide 18) =====
   { v: "Waarom bestaat er een geheugenhiërarchie?", a: "Er bestaat geen geheugen dat tegelijk snel, groot en goedkoop is.", o: "Piramide",
     uitleg: "Daarom combineert een computer verschillende soorten: het kleine, snelle geheugen bovenaan bevat wat nu nodig is, de grote, trage opslag onderaan bewaart de rest." },
@@ -288,6 +294,8 @@ const kaarten_IT_deel2_les2 = [
   { v: "Welke rangschikking gaat van snel naar traag?\na) registers, L1, L2, L3, werkgeheugen, SSD, harde schijf\nb) L1, registers, L2, werkgeheugen, L3, harde schijf, SSD\nc) registers, werkgeheugen, L1, L2, L3, SSD, harde schijf\nd) L3, L2, L1, registers, werkgeheugen, harde schijf, SSD", a: "a) registers → L1 → L2 → L3 → werkgeheugen → SSD → harde schijf", o: "Piramide",
     uitleg: "Snelheid hangt samen met de afstand tot de kern: registers zitten in de kern zelf (minder dan 1 ns), dan de caches, dan het werkgeheugen (50–100 ns), dan opslag: SSD (ca. 0,1 ms) en harde schijf (5–10 ms). Van snel naar traag wordt het ook groter en goedkoper." },
 
+  { v: "Welk geheugen is het snelst?\na) L1 cache\nb) L2 cache\nc) L3 cache\nd) RAM", a: "a) L1 cache.", o: "Piramide", examen: true,
+    uitleg: "Hoe dichter bij de core, hoe sneller en hoe kleiner: L1, dan L2, dan L3, dan RAM." },
   // ===== De geheugenhiërarchie › Hiërarchie in cijfers (slide 19) =====
   { v: "Hiërarchie in cijfers: overzicht (slide 19)", a: "Van snel naar traag (toegangstijd · grootte · technologie):\nRegisters: < 1 ns · enkele KB · CMOS\nL1-cache: ± 1 ns · tientallen KB per kern · SRAM\nL2-cache: enkele ns · 1 tot 3 MB per kern · SRAM\nL3-cache: 10 tot 20 ns · tientallen MB · SRAM\nWerkgeheugen: 50 tot 100 ns · 8 tot 64 GB · DRAM\nSSD: ± 0,1 ms · 0,5 tot 4 TB · flash\nHarde schijf: 5 tot 10 ms · tot meer dan 20 TB · magnetisch", o: "Hiërarchie in cijfers", wit: true,
     img: "afbeeldingen/ITdeel2les2_werkgeheugen/l2_s19_hierarchie_tabel.jpg", uitleg: "Hoe trager het geheugen, hoe groter. Caches = SRAM, werkgeheugen = DRAM. 1 ms = 1 000 000 ns." },
@@ -465,6 +473,8 @@ const kaarten_IT_deel2_les2 = [
   { v: "Wat gebeurt er als het refresh-circuit wegvalt terwijl er nog stroom is?", a: "Dan lekken de condensatoren leeg en gaan de gegevens toch verloren. Bij DRAM is stroom alleen dus niet genoeg: er moet ook voortdurend ververst worden.", o: "DRAM", extra: true,
     uitleg: "" },
 
+  { v: "Juist of fout? DRAM moet voortdurend ververst (refresh) worden.", a: "Juist.", o: "DRAM", examen: true,
+    uitleg: "DRAM bewaart een bit als lading in een condensator, die langzaam weglekt. Daarom wordt elke cel regelmatig opnieuw opgeladen." },
   // ===== Soorten DRAM-geheugens › SDRAM (slide 27) =====
   { v: "Waar staat SDRAM voor?", a: "Synchronous DRAM (Synchronous Dynamic RAM).", o: "SDRAM",
     uitleg: "Let op het verschil: SDRAM (synchroon dynamisch) is iets helemaal anders dan SRAM (statisch)." },
@@ -646,6 +656,7 @@ const kaarten_IT_deel2_les2 = [
   { v: "Juist of fout? Een DDR3-module past in een DDR4-sleuf, op voorwaarde dat je hard genoeg duwt.", a: "FOUT", o: "Dual channel",
     uitleg: "De inkeping zit bij elke generatie op een andere plaats, net zodat een verkeerde generatie niet past. Duwen beschadigt enkel het moederbord of de module." },
 
+  { v: "Juist of fout? Bij dual channel spreekt de geheugencontroller 2 modules tegelijk aan, wat de bandbreedte verhoogt.", a: "Juist.", o: "Dual channel", examen: true },
   // ===== Soorten DRAM-geheugens › DDR-generaties (slide 31) =====
   { v: "Wat verandert er bij elke generatie DDR?", a: "Lagere spanning, hogere densiteit, hogere snelheid.", o: "DDR-generaties",
     uitleg: "Lagere spanning = minder verbruik en warmte. Hogere densiteit = meer GB per module. Hogere snelheid = meer MT/s." },
@@ -696,6 +707,8 @@ const kaarten_IT_deel2_les2 = [
   { v: "Waarom is SRAM groot en duur, en DRAM klein en goedkoop?", a: "SRAM: 6 transistoren per bit.; DRAM: 1 transistor en 1 condensator per bit. Minder onderdelen per bit = meer bits op dezelfde oppervlakte = goedkoper per bit.", o: "SRAM en DRAM vergeleken", extra: true,
     uitleg: "" },
 
+  { v: "Juist of fout? SRAM is goedkoper en compacter dan DRAM.", a: "Fout.", o: "SRAM en DRAM vergeleken", examen: true,
+    uitleg: "SRAM is sneller maar duurder en neemt meer plaats in (meer transistors per bit). Daarom gebruikt men het voor cache en DRAM voor het werkgeheugen." },
   // ===== Geheugenmodules › DIMM (slide 34) =====
   { v: "Waar staat DIMM voor en waar wordt het gebruikt?", a: "Dual In-line Memory Module. In desktops en servers.", o: "DIMM",
     uitleg: "Een DIMM is het reepje (printplaat) met DRAM-chips dat je in het moederbord steekt." },
@@ -738,6 +751,8 @@ const kaarten_IT_deel2_les2 = [
   { v: "Welk soort geheugenmodules zie je hier, en waar worden ze gebruikt?", a: "SODIMM's (Small Outline DIMM): kortere modules voor toestellen met weinig ruimte, zoals laptops, mini-pc's, printers, routers en switches.", o: "SODIMM", img: "afbeeldingen/ITdeel2les2_werkgeheugen/l2_s35_sodimm.jpg",
     uitleg: "Aantal pins volgens de slide: DDR5 262, DDR4 260, DDR3 204, DDR2 en DDR 200. Opgelet: op de foto staat bij DDR4 '256-pin', maar leer het cijfer uit de tekst (260 pins), want dat is het officiële aantal. Vergelijk met de gewone DIMM's van slide 34: die zijn langer en hebben meer pins." },
 
+  { v: "Welke geheugenmodule is bedoeld voor laptops?\na) DIMM\nb) SODIMM\nc) SIMM\nd) M.2", a: "b) SODIMM.", o: "SODIMM", examen: true,
+    uitleg: "SODIMM = Small Outline DIMM: een kleinere module voor laptops en mini-pc's." },
   // ===== Grafisch geheugen (slide 36) =====
   { v: "Welk geheugen hebben grafische kaarten?", a: "Hun eigen, zeer snelle geheugen.", o: "Grafisch geheugen",
     uitleg: "Dit noemt men ook video-RAM (VRAM)." },
@@ -819,6 +834,8 @@ const kaarten_IT_deel2_les2 = [
     uitleg: "Geven ze een verschillend resultaat, dan weet je dat er iets misloopt. Ook vliegtuigen en ruimtevaart gebruiken dit (extra context)." },
   { v: "ECC (Error Correcting Code)…\na) kan fouten van 1 bit corrigeren.\nb) kan alle fouten van meerdere bits corrigeren met 1 extra bit.\nc) is een goedkope oplossing, daarom zit het in elke laptop.\nd) gebruikt 5 extra bits voor een blok van 8 bytes.", a: "a) ECC kan fouten van 1 bit corrigeren.", o: "ECC",
     uitleg: "b) Fouten van meerdere bits niet, of enkel met ingewikkeldere systemen met meer bits. c) Het is een dure oplossing (veel bits nodig), vooral voor betrouwbare systemen zoals servers. d) 5 extra bits is voor 1 byte; voor 8 bytes zijn het er 8." },
+  { v: "Wat doet ECC-geheugen?\na) Het detecteert én corrigeert fouten.\nb) Het detecteert enkel fouten.\nc) Het maakt het geheugen sneller.\nd) Het comprimeert data.", a: "a) Het detecteert én corrigeert fouten.", o: "ECC", examen: true,
+    uitleg: "Een pariteitsbit kan enkel een fout opsporen. ECC kan een fout ook herstellen. Je vindt het vooral in servers." },
 ];
 
 // Overzicht rechts van de kaart, in de volgorde van de slides (slide 2 = inhoudstafel).

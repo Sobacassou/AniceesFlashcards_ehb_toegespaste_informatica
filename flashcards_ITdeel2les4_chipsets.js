@@ -102,6 +102,8 @@ const kaarten_IT_deel2_les4 = [
   { v: "Hoeveel combinaties geven 32 adreslijnen?", a: "2^32.", o: "Rekenvoorbeeld adresbus" },
   { v: "Wat gebeurt er met het aanspreekbare geheugen bij elke extra adreslijn?", a: "Het verdubbelt.", o: "Rekenvoorbeeld adresbus" },
 
+  { v: "Een adresbus is 32 bits breed. Hoeveel adressen kan de processor aanspreken?", a: "2^32 = 4 294 967 296 adressen (4 GB als elk adres 1 byte is).", o: "Rekenvoorbeeld adresbus", examen: true,
+    uitleg: "Elke extra adreslijn verdubbelt het aantal adressen." },
   // ===== Systeembus: de databus (slide 8) =====
   { v: "Wat doet de databus?", a: "Gegevens transporteren tussen de processor en het werkgeheugen of I/O-apparaten.", o: "Systeembus: de databus",
     uitleg: "De databus draagt de eigenlijke inhoud (het 'wat')." },
@@ -217,6 +219,10 @@ const kaarten_IT_deel2_les4 = [
     uitleg: "Achtergrond (wordt niet gevraagd): Waarom lijkt parallelle communicatie sneller? Omdat er veel bits tegelijk verstuurd worden." },
   { v: "Geef drie voorbeelden van moderne seriële bussen.", a: "PCIe, SATA en USB.", o: "Parallel tegenover serieel" },
 
+  { v: "Skew …\na) zorgt ervoor dat data in een asynchrone seriële verbinding toch goed ontvangen wordt.\nb) synchroniseert bij een parallelle verbinding de data over de verschillende kanalen.\nc) is het fenomeen dat data die tegelijk over verschillende kanalen van een parallelle verbinding vertrekt, niet meer tegelijk aankomt.\nd) wordt groter bij lagere snelheden.", a: "c) Data die tegelijk over parallelle kanalen vertrekt, komt niet meer tegelijk aan.", o: "Parallel tegenover serieel", examen: true,
+    uitleg: "Skew is een probleem, geen oplossing (dus niet a of b).\nHoe hoger de snelheid, hoe erger skew wordt (dus niet d): de kleine verschillen in draadlengte wegen dan zwaarder door.\nDaarom zijn moderne verbindingen (PCIe, SATA, USB) serieel." },
+  { v: "Zet een kruisje: parallelle of seriële verbinding? (1 kruisje per rij)\n• PCI\n• PCI-E\n• PCI-X\n• SATA\n• USB\n• FireWire", a: "Parallel: PCI en PCI-X.\nSerieel: PCI-E, SATA, USB en FireWire.", o: "Parallel tegenover serieel", examen: true, tabel: [["", "Parallel", "Serieel"], ["PCI", "X", ""], ["PCI-E", "", "X"], ["PCI-X", "X", ""], ["SATA", "", "X"], ["USB", "", "X"], ["FireWire", "", "X"]],
+    uitleg: "PCI en PCI-X zijn de oude, gedeelde parallelle bussen. PCI Express vervangt ze en is serieel (lanes, punt-tot-punt).\nSATA vervangt het parallelle PATA. USB en FireWire zijn altijd serieel geweest." },
   // ===== PCI Express (slide 16) =====
   { v: "Wat is PCI Express t.o.v. PCI?", a: "De opvolger van PCI, maar niet achterwaarts compatibel met PCI.", o: "PCI Express",
     uitleg: "Een oude PCI-kaart past dus niet in een PCIe-slot." },
@@ -292,6 +298,8 @@ const kaarten_IT_deel2_les4 = [
   { v: "Welke slots zijn 1 tot 5 op deze foto (van boven naar onder)?", a: "1 = PCI Express ×4\n2 = PCI Express ×16\n3 = PCI Express ×1\n4 = PCI Express ×16\n5 = Legacy PCI (32-bit)", o: "PCI Express: punt-tot-punt", img: "afbeeldingen/ITdeel2les4_chipsets/l4_s17_slots_vraag.jpg", imgAntwoord: "afbeeldingen/ITdeel2les4_chipsets/l4_s17_slots.jpg",
     uitleg: "Hoe meer lanes, hoe langer het PCIe-slot. Het oude PCI-slot ziet er anders uit: PCIe is niet achterwaarts compatibel met PCI." },
 
+  { v: "Juist of fout? PCIe is een gedeelde bus waarop alle kaarten dezelfde lijnen gebruiken.", a: "Fout.", o: "PCI Express: punt-tot-punt", examen: true,
+    uitleg: "PCIe is punt-tot-punt: elk toestel krijgt eigen lanes. Het oude PCI was een gedeelde bus." },
   // ===== Wat hangt er aan PCI Express? (slide 18) =====
   { v: "Welke apparaten hangen aan PCI Express?", n: 4, a: "Grafische kaart, RAID-controllers, netwerkkaarten, NVMe-SSD's (niet beperkt door SATA).", o: "Wat hangt er aan PCI Express?",
     uitleg: "SATA is beperkt tot 6 Gb/s; PCIe 4.0 x4 gaat tot ongeveer 8 GB/s." },
@@ -332,6 +340,7 @@ const kaarten_IT_deel2_les4 = [
   { v: "Wat toont deze grafiek en welke trend zie je?", a: "De maximale bandbreedte van een x16-slot per richting voor elke PCIe-versie: elke nieuwe versie verdubbelt ongeveer de bandbreedte (4 → 8 → 15,8 → 31,5 → 63 → 121 → 242 GB/s, van 1.0 in 2003 tot 7.0 in 2025).", o: "PCIe: elke versie verdubbelt", img: "afbeeldingen/ITdeel2les4_chipsets/l4_s19_pcie_grafiek.jpg",
     uitleg: "Onthoud: meer lanes óf een nieuwere versie geeft meer bandbreedte. De exacte getallen zijn ter informatie." },
 
+  { v: "Juist of fout? Elke nieuwe PCIe-versie verdubbelt de snelheid per lane.", a: "Juist.", o: "PCIe: elke versie verdubbelt", examen: true },
   // ===== USB (slide 21) =====
   { v: "Waar staat USB voor?", a: "Universal Serial Bus.", o: "USB",
     uitleg: "Serieel, net zoals PCIe en SATA." },
@@ -463,6 +472,8 @@ const kaarten_IT_deel2_les4 = [
   { v: "Wat betekent non-volatile, zoals in NVMe?", a: "Niet-vluchtig: de data blijft bewaard, ook zonder stroom.", o: "Protocollen: AHCI en NVMe",
     uitleg: "NVMe = Non-Volatile Memory Express. Non-volatile memory is geheugen dat zijn data niet verliest als de stroom uitvalt, zoals het flashgeheugen in een SSD.\n\nHet tegenovergestelde is volatile (vluchtig): het werkgeheugen (RAM) is alles kwijt als de stroom uitvalt." },
 
+  { v: "Welk protocol is gemaakt voor SSD's over PCIe?\na) AHCI\nb) NVMe\nc) PATA\nd) SAS", a: "b) NVMe.", o: "Protocollen: AHCI en NVMe", examen: true,
+    uitleg: "AHCI is gemaakt voor harde schijven (SATA)." },
   // ===== AHCI tegenover NVMe (slide 29) =====
   { v: "Welke voordelen van SSD's benut NVMe maximaal?", n: 2, a: "Lage latency en intern parallellisme.", o: "AHCI tegenover NVMe",
     uitleg: "Latency = wachttijd; intern parallellisme = veel flashchips die tegelijk werken." },
@@ -560,6 +571,7 @@ const kaarten_IT_deel2_les4 = [
   { v: "Vul de kolom 'Nu' aan (1 tot 4).", a: "1 = processor\n2 = processor\n3 = chipset (bij Intel de PCH)\n4 = DMI (Intel) of PCIe x4 (AMD) naar de chipset", o: "Waar zit wat: vroeger en nu", img: "afbeeldingen/ITdeel2les4_chipsets/l4_s34_vroeger_nu_vraag.jpg", imgAntwoord: "afbeeldingen/ITdeel2les4_chipsets/l4_s34_vroeger_nu.jpg",
     uitleg: "Kort: de taken van de northbridge zitten nu in de processor, die van de southbridge in de chipset." },
 
+  { v: "Juist of fout? Bij moderne systemen zit de geheugencontroller (vroeger in de northbridge) in de processor.", a: "Juist.", o: "Waar zit wat: vroeger en nu", examen: true },
   // ===== Moederbord (slide 35) =====
   { v: "Wat is een moederbord?", a: "De belangrijkste PCB (printed circuit board) die de belangrijkste componenten van een computer met elkaar verbindt.", o: "Moederbord",
     uitleg: "PCB = printplaat." },
@@ -596,6 +608,8 @@ const kaarten_IT_deel2_les4 = [
   { v: "Welk onderdeel is uitvergroot op deze foto en waarvoor dient het?", a: "De CMOS-batterij: een knoopcel (CR2032) die de real-time clock (RTC) laat doorlopen als de pc uit staat.", o: "Waarom een CMOS-batterij?", img: "afbeeldingen/ITdeel2les4_chipsets/l4_s36_cmos.jpg",
     uitleg: "Vroeger (XT) was er geen RTC: de klok startte op 1-1-1980 0:00 u. Sinds AT is er een RTC met batterij en oscillerend kristal. Lege batterij = verkeerde datum/tijd na het opstarten." },
 
+  { v: "Waarvoor dient de CMOS-batterij op het moederbord?\na) Ze levert stroom aan de processor.\nb) Ze houdt de klok (real-time clock) bij als de pc uit staat.\nc) Ze vervangt de voeding bij een stroomuitval.\nd) Ze voedt de ventilatoren.", a: "b) Ze houdt de klok bij als de pc uit staat.", o: "Waarom een CMOS-batterij?", examen: true,
+    uitleg: "Het is een knoopcel (CR2032). Zonder die batterij zou de pc na elke keer uitschakelen de datum en tijd kwijt zijn." },
   // ===== Moederbord: form factors (slide 37–38) =====
   { v: "Geef de volgorde van de moederbord-form factors van groot naar klein.", a: "EATX → ATX → Micro-ATX → Mini-ITX (op de foto van slide 37 ook nog Nano-ITX en Pico-ITX).", o: "Moederbord: form factors",
     uitleg: "Dit moet je kennen; de afmetingen zijn ter informatie." },

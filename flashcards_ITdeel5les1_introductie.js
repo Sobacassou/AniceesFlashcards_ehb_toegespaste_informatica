@@ -79,6 +79,8 @@ const kaarten_IT_deel5_les1 = [
   { v: "Benoem 1 tot 8 op deze tekening van een batchsysteem.", a: "1 = Card reader\n2 = Tape drive\n3 = Input tape\n4 = System tape\n5 = Output tape\n6 = Printer\n7 = 1401\n8 = 7094", o: "1ste en 2de generatie", img: "afbeeldingen/ITdeel5les1_introductie/v1_s09_batch_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s09_batch.png",
     uitleg: "Links leest een kleine 1401 de ponskaarten in en zet ze op tape. De dure 7094 werkt met de input tape en de system tape en schrijft naar een output tape. Rechts drukt een 1401 de resultaten af. Zo hoefde de dure 7094 nooit te wachten op trage kaartlezers of printers." },
   { v: "Lees de tekening: welke computer doet het eigenlijke rekenwerk, en welke doen de trage in- en uitvoer?", a: "De 7094 rekent.\nDe twee kleinere 1401's lezen de kaarten in en drukken af.", o: "1ste en 2de generatie", img: "afbeeldingen/ITdeel5les1_introductie/v1_s09_batch_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s09_batch.png" },
+  { v: "Ponskaarten werden vooral gebruikt als:\na) Input\nb) Output\nc) Vervanging van RAM\nd) Vervanging van CPU\ne) Alle bovenstaande", a: "a) Input.", o: "1ste en 2de generatie", examen: true,
+    uitleg: "In het batchsysteem lees je met een kaartlezer (card reader) de stapel ponskaarten in: de jobs en de data. De uitvoer ging naar tape of de printer." },
   // ===== 3de generatie: ICs =====
   { v: "Wat kenmerkt de 3de generatie (1965–1980)?", a: "ICs en multiprogramming.", o: "3de generatie: ICs",
     uitleg: "IC = integrated circuit: veel transistors samen op één chip." },
@@ -121,6 +123,8 @@ const kaarten_IT_deel5_les1 = [
   { v: "Wat zijn TPM 2.0 en Secure Boot?", a: "TPM = een beveiligingschip die o.a. sleutels voor encryptie veilig bewaart.\nSecure Boot = bij het opstarten controleren dat enkel vertrouwde, ondertekende software laadt.", o: "Geschiedenis van Windows", extra: true },
   { v: "Welke kernel gebruiken alle huidige Windows-versies?", a: "De NT-kernel (NT = New Technology).", o: "Geschiedenis van Windows", extra: true,
     uitleg: "Windows 10, 11 en Windows Server." },
+  { v: "Juist of fout? Windows NT (bijvoorbeeld Windows XP) is gebaseerd op de architectuur van Windows 98 en Windows Millennium.", a: "Fout.", o: "Geschiedenis van Windows", examen: true,
+    uitleg: "Windows NT 3.1 (1993) kreeg een nieuwe kernel, los van MS DOS. Windows 95, 98 en ME draaiden nog op de oude DOS-basis. Met XP kregen ook thuis-pc's de NT-kernel: het einde van MS DOS." },
   // ===== Linux en distributies =====
   { v: "Wie schreef de Linux-kernel, wanneer, en geïnspireerd door wat?", a: "Linus Torvalds, in 1991, geïnspireerd door Minix.", o: "Linux en distributies" },
   { v: "Wat is Linux strikt genomen?", a: "Alleen de kernel.", o: "Linux en distributies",
@@ -129,6 +133,8 @@ const kaarten_IT_deel5_les1 = [
   { v: "Wat doet een package manager?", a: "Software installeren, updaten en verwijderen uit een repository.", o: "Linux en distributies",
     uitleg: "Repository = online opslagplaats met softwarepakketten." },
   { v: "Hoeveel distro's zijn er, en waaruit komen ze?", a: "Honderden, maar bijna allemaal uit een paar families.", o: "Linux en distributies" },
+  { v: "Juist of fout? Linux is strikt genomen enkel de kernel.", a: "Juist.", o: "Linux en distributies", examen: true,
+    uitleg: "Een distributie bundelt de kernel met tools, een desktop, een installer en een package manager." },
   // ===== De grote Linux-families =====
   { v: "Welke drie grote Linux-families noemt de cursus?", a: "Debian, Red Hat en Arch.", o: "De grote Linux-families", img: "afbeeldingen/ITdeel5les1_introductie/v1_s15_families_vraag2.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s15_families.png" },
   { v: "Vul 1 tot 6 aan: package manager en pakketformaat per familie.", a: "1 = apt\n2 = dnf (vroeger yum)\n3 = pacman\n4 = .deb\n5 = .rpm\n6 = .pkg.tar.zst", o: "De grote Linux-families", img: "afbeeldingen/ITdeel5les1_introductie/v1_s15_families_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s15_families.png",
@@ -141,6 +147,8 @@ const kaarten_IT_deel5_les1 = [
   { v: "Wat is een rolling release?", a: "Altijd de nieuwste versies: voortdurend updates in plaats van af en toe een grote nieuwe versie.", o: "De grote Linux-families",
     uitleg: "Typisch voor de Arch-familie." },
   { v: "Tot welke familie hoort Ubuntu uit de werkcolleges, en welke package manager gebruik je daarom?", a: "De Debian-familie, dus apt.", o: "De grote Linux-families", extra: true },
+  { v: "Welke package manager hoort bij de Debian-familie (bv. Ubuntu)?\na) apt\nb) dnf\nc) pacman\nd) winget", a: "a) apt.", o: "De grote Linux-families", examen: true,
+    uitleg: "dnf: Red Hat-familie. pacman: Arch-familie." },
   // ===== 5de generatie: mobiel =====
   { v: "Wat kenmerkt de 5de generatie (1990–heden)?", a: "Mobile computers.", o: "5de generatie: mobiel" },
   { v: "Waaruit ontstond de smartphone?", a: "De PDA (digitale agenda) en de gsm smolten samen.", o: "5de generatie: mobiel" },
@@ -165,6 +173,8 @@ const kaarten_IT_deel5_les1 = [
     uitleg: "Links: een lopende band fetch, decode, execute.\nRechts: twee fetch- en decode-lijnen komen samen in een holding buffer, die drie execution units bedient." },
   { v: "Wat betekenen fetch, decode en execute?", a: "Fetch = de instructie ophalen uit het geheugen.\nDecode = ontcijferen wat ze betekent.\nExecute = uitvoeren.", o: "Herhaling: pipelining", extra: true },
   { v: "Wat zijn floating point, boolean en integer berekeningen?", a: "Floating point = met kommagetallen.\nBoolean = logische bewerkingen (waar/onwaar).\nInteger = met gehele getallen.", o: "Herhaling: pipelining", extra: true },
+  { v: "Hoe heet de techniek waarbij meerdere instructies in een 'lopende band' gestart worden, in plaats van een instructie eerst helemaal af te werken?\na) PSW\nb) Piping\nc) Pipelining\nd) FIFO\ne) Superscalar", a: "c) Pipelining.", o: "Herhaling: pipelining", examen: true, img: "afbeeldingen/ITexamen/ex_pipelining.jpg",
+    uitleg: "(a) op de tekening is pipelining: fetch, decode en execute werken tegelijk aan verschillende instructies.\n(b) is superscalar: meerdere execution units.\nPiping is iets anders: de output van een programma doorgeven aan een ander (ls | more)." },
   // ===== Van user naar kernel mode =====
   { v: "Wanneer heeft een applicatie een system call nodig?", a: "Als ze in user mode een service nodig heeft die enkel de kernel kan leveren.", o: "Van user naar kernel mode",
     uitleg: "Bv. een bestand van de schijf lezen of iets over het netwerk versturen." },
@@ -205,12 +215,16 @@ const kaarten_IT_deel5_les1 = [
     uitleg: "ROM = Read-Only Memory: geheugen dat je niet zomaar kan wijzigen." },
   { v: "Is er bij een embedded OS altijd een strikte scheiding tussen user mode en kernel mode?", a: "Nee, niet altijd.", o: "Embedded OS'en",
     uitleg: "Omdat alle software vast en vertrouwd is." },
+  { v: "Juist of fout? Een embedded OS heeft altijd een strikte scheiding tussen user mode en kernel mode.", a: "Fout.", o: "Embedded OS'en", examen: true,
+    uitleg: "Niet altijd: alle software is vast en vertrouwd (in ROM)." },
   // ===== Real-time OS'en =====
   { v: "Wat is de essentiële parameter bij een real-time OS?", a: "Tijd: instructies moeten uitgevoerd zijn binnen een strikt tijdsschema.", o: "Real-time OS'en" },
   { v: "Wat is hard real-time?", a: "Een deadline missen mag nooit.", o: "Real-time OS'en" },
   { v: "Geef de voorbeelden van hard real-time uit de cursus.", a: "Industrie: een robot aan een band moet op het exacte moment lassen.\nZeer kritieke processen: luchtvaart, militaire toepassingen, nucleaire installaties …", o: "Real-time OS'en" },
   { v: "Wat is soft real-time?", a: "Tijd blijft de belangrijkste factor, maar er mag al eens een deadline gemist worden.", o: "Real-time OS'en" },
   { v: "Geef het voorbeeld van soft real-time uit de cursus.", a: "Digitale audio of video: een gemist frame kan niet zoveel kwaad.", o: "Real-time OS'en" },
+  { v: "Welk voorbeeld is soft real-time?\na) Een lasrobot aan een band\nb) Digitale audio of video\nc) Een nucleaire installatie\nd) Een vliegtuig", a: "b) Digitale audio of video.", o: "Real-time OS'en", examen: true,
+    uitleg: "Een gemist frame kan niet zoveel kwaad. De andere zijn hard real-time." },
   // ===== Soorten OS'en vergeleken =====
   { v: "Vul de soorten OS'en 1 tot 7 aan.", a: "1 = mainframe\n2 = server\n3 = multiprocessor\n4 = pc\n5 = handheld\n6 = embedded\n7 = real-time", o: "Soorten OS'en vergeleken", img: "afbeeldingen/ITdeel5les1_introductie/v1_s28_soorten_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s28_soorten.png" },
   { v: "Vul 1 tot 7 aan: de belangrijkste eis van elke soort OS.", a: "1 = heel veel jobs en data tegelijk\n2 = veel gebruikers tegelijk bedienen\n3 = het werk over alle cores verdelen\n4 = die ene gebruiker goed bedienen\n5 = laag stroomverbruik, sensoren\n6 = vaste software in ROM\n7 = op tijd klaar zijn", o: "Soorten OS'en vergeleken", img: "afbeeldingen/ITdeel5les1_introductie/v1_s28_soorten_vraag2.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s28_soorten.png" },
@@ -262,12 +276,16 @@ const kaarten_IT_deel5_les1 = [
   { v: "Vul 1 en 2 aan in dit stackverloop.", a: "1 = push (erbij)\n2 = pop (eraf)", o: "De stack", img: "afbeeldingen/ITdeel5les1_introductie/v1_s33_stack_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s33_stack.png",
     uitleg: "1. het programma start: main.\n2. main roept foto openen op: push.\n3. foto openen roept bestand lezen op: push.\n4. bestand lezen is klaar: pop, laatst gekomen, eerst weg." },
   { v: "Lees het schema: waarom gaat in stap 4 net bestand lezen eraf, en niet main?", a: "Bestand lezen kwam als laatste erbij, dus het gaat er als eerste af (LIFO). Main kwam als eerste en gaat er als laatste af.", o: "De stack", img: "afbeeldingen/ITdeel5les1_introductie/v1_s33_stack.png" },
+  { v: "Wat is het gevolg als bij een stack de stack pointer verlaagd wordt?\na) De data van de net uitgevoerde operatie wordt van de stack verwijderd.\nb) Er moet een extra instructie uitgevoerd worden.\nc) De resultaten van de net uitgevoerde operatie worden aan de stack toegevoegd.\nd) De resultaten worden naar een log geschreven.\ne) De teller van uitgevoerde operaties wordt met 1 verhoogd.", a: "c) Er wordt iets aan de stack toegevoegd.", o: "De stack", examen: true,
+    uitleg: "De stack groeit naar beneden (naar lagere adressen). De stack pointer (SP) wijst naar de top.\nIets erbij (push) = SP verlagen.\nIets eraf (pop) = SP verhogen: zie stap 11 van de system call, 'Increment SP', waar de parameters van de stack gaan." },
   // ===== De heap =====
   { v: "Voor welke gegevens dient de heap?", a: "Voor gegevens waarvan de grootte pas tijdens het uitvoeren bekend is.", o: "De heap",
     uitleg: "Bv. een foto openen, een lijst die blijft groeien." },
   { v: "Wie vraagt geheugen op de heap, en wie geeft het vrij?", a: "Het programma vraagt zelf een stuk geheugen en moet het zelf weer vrijgeven.", o: "De heap" },
   { v: "Wat is een memory leak?", a: "Het programma vergeet geheugen vrij te geven, dus het geheugengebruik blijft groeien.", o: "De heap" },
   { v: "Vergelijk de heap met de stack.", a: "De heap is groter dan de stack, maar trager en niet automatisch.", o: "De heap" },
+  { v: "Juist of fout? Een stack overflow ontstaat als een programma vergeet geheugen vrij te geven.", a: "Fout.", o: "De heap", examen: true,
+    uitleg: "Dat is een memory leak (op de heap). Een stack overflow ontstaat door te veel blokken op de stack, bv. een functie die zichzelf eindeloos oproept." },
   // ===== Pointers =====
   { v: "Wat bevat een pointer?", a: "Een geheugenadres, niet de gegevens zelf.", o: "Pointers" },
   { v: "Met welke vergelijking uit de cursus leg je een pointer uit?", a: "Een huisnummer: het zegt waar het huis staat, het is het huis niet.", o: "Pointers" },
@@ -285,6 +303,8 @@ const kaarten_IT_deel5_les1 = [
   // ===== Stack tegenover queue =====
   { v: "Vul 1 tot 8 aan in de vergelijking stack tegenover queue.", a: "1 = LIFO: last in, first out\n2 = FIFO: first in, first out\n3 = bovenaan (push)\n4 = achteraan\n5 = bovenaan (pop)\n6 = vooraan\n7 = function calls, de parameters van een system call\n8 = printopdrachten, toetsaanslagen, processen die op de CPU wachten", o: "Stack tegenover queue", img: "afbeeldingen/ITdeel5les1_introductie/v1_s37_stack_queue_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s37_stack_queue.png" },
   { v: "Waarvoor gebruikt het OS een stack?", a: "Voor function calls en de parameters van een system call.", o: "Stack tegenover queue" },
+  { v: "Welke structuur werkt volgens LIFO?\na) Queue\nb) Stack\nc) Heap\nd) Code", a: "b) Stack.", o: "Stack tegenover queue", examen: true,
+    uitleg: "Een queue werkt volgens FIFO." },
   // ===== Files en directories =====
   { v: "Waarom is een file een abstractie?", a: "Een naam en een inhoud, geen sectoren op een schijf.", o: "Files en directories",
     uitleg: "Dat is het OS als extended machine." },
@@ -303,6 +323,8 @@ const kaarten_IT_deel5_les1 = [
   { v: "Welke twee soorten special files zijn er?", a: "Block (storage) en character (bv. printers).", o: "Drive letters en mounting" },
   { v: "Wat is piping?", a: "Een pseudofile die de output van het ene programma doorgeeft als input aan het volgende.", o: "Drive letters en mounting",
     uitleg: "Zie ook interprocess communication. Bv. ls -l | more." },
+  { v: "Juist of fout? Een sd-card wordt in POSIX weergegeven via een character file.", a: "Fout.", o: "Drive letters en mounting", examen: true,
+    uitleg: "Opslag (sd-card, harde schijf, usb-stick) is een block special file. Character special files zijn voor apparaten die tekens na elkaar verwerken, zoals een printer." },
   // ===== Wat is een system call? =====
   { v: "Welke taak van het OS ligt aan de basis van system calls?", a: "De onderliggende hardware abstraheren (het OS als extended machine).", o: "Wat is een system call?" },
   { v: "Wat is een system call?", a: "De manier waarop een programma in user mode het OS vraagt om taken rond de abstracties uit te voeren.", o: "Wat is een system call?",
@@ -318,6 +340,8 @@ const kaarten_IT_deel5_les1 = [
     uitleg: "Bovenaan het geheugen staat user space met het programma en de library; onderaan kernel space met dispatch en de sys call handler. De cijfers 1 tot 11 zijn de stappen." },
   { v: "Lees het schema: welke stap (cijfer) is de overgang van user space naar kernel space?", a: "Stap 6: de trap naar de kernel (naar Dispatch).", o: "Een system call in 11 stappen", img: "afbeeldingen/ITdeel5les1_introductie/v1_s42_syscall_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s42_syscall.png" },
   { v: "Lees het schema: welke stappen gebeuren in kernel space?", a: "Stap 7 (dispatch naar de juiste handler) en stap 8 (de sys call handler).", o: "Een system call in 11 stappen", img: "afbeeldingen/ITdeel5les1_introductie/v1_s42_syscall_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s42_syscall.png" },
+  { v: "Welk getal op dit diagram stemt overeen met de kernel mode?", a: "13.", o: "Een system call in 11 stappen", examen: true, img: "afbeeldingen/ITexamen/ex_systemcall.png",
+    uitleg: "12 = user space (user mode): het programma en de library.\n13 = kernel space (kernel mode): dispatch en de sys call handler.\nDe trap (stap 6) is de overgang van 12 naar 13." },
   // ===== De 11 stappen lezen =====
   { v: "Vul 1 tot 9 aan: wat gebeurt er in elke stap van een system call?", a: "1 = de parameters gaan op de stack (push nbytes, &buffer, fd) (stap 1 tot 3)\n2 = roept de library-functie read op (4)\n3 = zet het nummer van de system call in een register (5)\n4 = trap: de CPU schakelt naar kernel mode (6)\n5 = kiest met dat nummer de juiste handler (dispatch) (7)\n6 = de system call handler voert read uit (8)\n7 = terug in user mode, na de trap-instructie (9)\n8 = read keert terug naar het programma (10)\n9 = de parameters gaan van de stack af (11)", o: "De 11 stappen lezen", img: "afbeeldingen/ITdeel5les1_introductie/v1_s43_stappen_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s43_stappen.png" },
   { v: "Vul 1 tot 9 aan: waar (programma, library of kernel) gebeurt elke stap?", a: "1 = programma (1 tot 3)\n2 = programma (4)\n3 = library (5)\n4 = library (6)\n5 = kernel (7)\n6 = kernel (8)\n7 = library (9)\n8 = programma (10)\n9 = programma (11)", o: "De 11 stappen lezen", img: "afbeeldingen/ITdeel5les1_introductie/v1_s43_stappen_vraag2.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s43_stappen.png" },
@@ -342,6 +366,8 @@ const kaarten_IT_deel5_les1 = [
   { v: "Wat doet waitpid?", a: "De parent wacht tot het child klaar is.", o: "Process management" },
   { v: "Wat doet execve?", a: "Het child vervangt zijn programma door het programma dat uitgevoerd moet worden.", o: "Process management" },
   { v: "Wat doet exit?", a: "Het proces is klaar en mag afgesloten worden.", o: "Process management" },
+  { v: "Wat doet de system call fork?\na) Een nieuw proces maken: een exacte kopie van de parent\nb) Het programma vervangen door een ander\nc) Wachten tot het child klaar is\nd) Het proces afsluiten", a: "a) Een exacte kopie van de parent maken.", o: "Process management", examen: true,
+    uitleg: "b) is execve, c) is waitpid, d) is exit." },
   // ===== Voorbeeld: cp file1 file2 =====
   { v: "Vul 1 tot 5 aan: welke system call gebeurt in elke stap van cp file1 file2?", a: "1 = fork\n2 = waitpid\n3 = execve\n4 = exit\n5 = waitpid keert terug", o: "Voorbeeld: cp file1 file2", img: "afbeeldingen/ITdeel5les1_introductie/v1_s47_cp_vraag2.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s47_cp.png" },
   { v: "Vul 1 tot 5 aan: wat gebeurt er in elke stap van cp file1 file2?", a: "1 = de shell maakt een kopie van zichzelf: het child\n2 = de shell wacht tot het child klaar is\n3 = het child vervangt zich door cp: name = cp, argv = cp, file1, file2 (0, 1, 2), environp = de environment variables (0 indien geen)\n4 = cp stopt en geeft zijn exit status door\n5 = de shell krijgt de exit status in statloc en gaat verder, bv. met het volgende commando", o: "Voorbeeld: cp file1 file2", img: "afbeeldingen/ITdeel5les1_introductie/v1_s47_cp_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s47_cp.png" },
@@ -384,6 +410,8 @@ const kaarten_IT_deel5_les1 = [
     uitleg: "Onder de API zitten duizenden system calls." },
   { v: "Hoe evolueert de Win32 API?", a: "Ze wordt uitgebreid per nieuwe versie, de basis blijft.", o: "POSIX versus Windows" },
   { v: "Is een Win32 API-call altijd een system call?", a: "Nee. Soms wel, maar vaak gebeurt alles gewoon in user space.", o: "POSIX versus Windows" },
+  { v: "Juist of fout? Elke Win32 API-call is een system call.", a: "Fout.", o: "POSIX versus Windows", examen: true,
+    uitleg: "Soms wel, maar vaak gebeurt alles gewoon in user space." },
   // ===== POSIX en Win32 =====
   { v: "Vul de Win32-tegenhangers 1 tot 10 aan (deel 1).", a: "1 = CreateProcess\n2 = WaitForSingleObject\n3 = (geen)\n4 = ExitProcess\n5 = CreateFile\n6 = CloseHandle\n7 = ReadFile\n8 = WriteFile\n9 = SetFilePointer\n10 = GetFileAttributesEx", o: "POSIX en Win32", img: "afbeeldingen/ITdeel5les1_introductie/v1_s52_win32_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s52_win32.png" },
   { v: "Vul de UNIX-system calls 1 tot 10 aan (deel 1).", a: "1 = fork\n2 = waitpid\n3 = execve\n4 = exit\n5 = open\n6 = close\n7 = read\n8 = write\n9 = lseek\n10 = stat", o: "POSIX en Win32", img: "afbeeldingen/ITdeel5les1_introductie/v1_s52_win32_vraag2.png", imgAntwoord: "afbeeldingen/ITdeel5les1_introductie/v1_s52_win32.png" },

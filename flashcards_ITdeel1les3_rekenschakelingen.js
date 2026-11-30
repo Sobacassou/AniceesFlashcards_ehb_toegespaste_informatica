@@ -22,6 +22,8 @@ const kaarten_IT_deel1_les3 = [
     uitleg: "Dat is de vereenvoudigde vorm Cn = A.B + A.Cn-1 + B.Cn-1. Twee enen = 10 binair, drie enen = 11: in beide gevallen gaat er een 1 over." },
   { v: "Juist of fout? Bij een logische bewerking is 1+1 = 10.", a: "FOUT", o: "Halve opteller: ingangen en uitgangen",
     uitleg: "Logisch (OR) is 1+1 = 1. REKENKUNDIG (optellen) is 1+1 = 10: daarom heeft een opteller twee uitgangen, S en C." },
+  { v: "Juist of fout? Een halve opteller heeft 3 ingangen.", a: "Fout.", o: "Halve opteller: ingangen en uitgangen", examen: true,
+    uitleg: "Een halve opteller heeft 2 ingangen (A en B) en 2 uitgangen (S en C). De volledige opteller heeft er 3: A, B en de carry-in Cn-1." },
   // ===== Halve opteller: waarheidstabel en schakeling =====
   { v: "Maak de waarheidstabel van een halve opteller.", a: "A B | S C\n0 0 | 0 0\n0 1 | 1 0\n1 0 | 1 0\n1 1 | 0 1", o: "Halve opteller: waarheidstabel en schakeling",
     uitleg: "Laatste rij: 1 + 1 = 10 → S = 0, C = 1. Uit je eigen nota's: Uit je vragenlijst ('maak waarheidstabel halve opteller'). Achtergrond bij deze slide: Vergelijk de kolommen: S is 1 als A en B verschillen (dat is XOR), C is 1 alleen als beide 1 zijn (dat is AND)." },
@@ -29,6 +31,8 @@ const kaarten_IT_deel1_les3 = [
     uitleg: "De kolom S is de XOR-tabel, de kolom C de AND-tabel. Uit je eigen nota's: Uit je vragenlijst." },
   { v: "Welke poorten zijn 1 en 2 in deze halve opteller?", a: "1. XOR-poort → sombit S\n2. AND-poort → carrybit C (overdracht)", o: "Halve opteller: waarheidstabel en schakeling", img: "afbeeldingen/ITdeel1les3_rekenschakelingen/i3_s05_ha_xor_and_vraag.png", imgAntwoord: "afbeeldingen/ITdeel1les3_rekenschakelingen/i3_s05_ha_xor_and.png",
     uitleg: "Vergelijk de waarheidstabel: S is 1 als A en B verschillen (= XOR), C is enkel 1 als beide 1 zijn (= AND). A en B gaan dus allebei naar beide poorten." },
+  { v: "Een halve opteller krijgt A = 1 en B = 1. Wat zijn S en C?", a: "S = 0 en C = 1.", o: "Halve opteller: waarheidstabel en schakeling", examen: true,
+    uitleg: "1 + 1 = 10 binair: de som S is 0, de carry C is 1.\nS = A XOR B, C = A AND B." },
   // ===== Halve opteller met enkel NAND-poorten =====
   { v: "Waarom bouwt men een halve opteller soms met enkel NAND- of NOR-poorten?", a: "Men wil liever 1 soort schakeling gebruiken (bv. NOR of NAND) wegens lagere productiekost.", o: "Halve opteller met enkel NAND-poorten",
     uitleg: "Kan omdat NAND en NOR computationeel compleet zijn. Achtergrond bij deze slide: Je hoeft deze schakeling niet te tekenen, maar je moet begrijpen dat ze hetzelfde resultaat geeft als XOR + AND. Combinatorisch = de uitgang hangt alleen af van de ingangen van dit moment (geen geheugen)." },
@@ -61,6 +65,12 @@ const kaarten_IT_deel1_les3 = [
     uitleg: "Elke positie telt zijn 2 bits op met de carry van de positie ernaast, en geeft zijn eigen carry door. Voor de allereerste (rechtse) positie is er geen binnenkomende carry, dus daar volstaat in principe een halve opteller (7 FA + 1 HA)." },
   { v: "Je telt 1 + 1 op met een binnenkomende carry van 1 (A = 1, B = 1, Cn-1 = 1). Wat zijn S en Cn?\na) S = 0, Cn = 1\nb) S = 1, Cn = 1\nc) S = 1, Cn = 0\nd) S = 0, Cn = 0", a: "b) S = 1, Cn = 1", o: "Volledige opteller: waarom en waarheidstabel",
     uitleg: "1 + 1 + 1 = 3 = binair 11: de rechtse 1 is de som, de linkse de overdracht. a) is het antwoord zonder carry in (1 + 1 = 10)." },
+  { v: "Een volledige opteller krijgt Cn-1 = 1, A = 1 en B = 1. Wat zijn S en Cn?", a: "S = 1 en Cn = 1.", o: "Volledige opteller: waarom en waarheidstabel", examen: true,
+    uitleg: "1 + 1 + 1 = 3 = 11 binair: S = 1, Cn = 1." },
+  { v: "Een volledige opteller krijgt Cn-1 = 1, A = 0 en B = 1. Wat zijn S en Cn?", a: "S = 0 en Cn = 1.", o: "Volledige opteller: waarom en waarheidstabel", examen: true,
+    uitleg: "0 + 1 + 1 = 2 = 10 binair: S = 0, Cn = 1." },
+  { v: "Wat heeft een volledige opteller meer dan een halve opteller?\na) Een extra uitgang\nb) Een extra ingang voor de carry van de vorige bit (Cn-1)\nc) Een NOT-poort aan de uitgang\nd) Niets, het is een andere naam", a: "b) Een extra ingang voor de carry van de vorige bit.", o: "Volledige opteller: waarom en waarheidstabel", examen: true,
+    uitleg: "Zo kan je meerdere bits na elkaar optellen: de carry van de ene bit gaat naar de volgende." },
   // ===== Volledige opteller: schakelingen =====
   { v: "Hoe bouw je een full adder met halve opstellers?", a: "Met 2 halve opstellers en een OR-poort: HA 1 telt A en B op (som S, carry Ca); HA 2 telt die S op met Cn-1 (geeft de eindsom S en carry Cb); OR(Ca, Cb) = Cn.", o: "Volledige opteller: schakelingen", imgAntwoord: "afbeeldingen/ITdeel1les3_rekenschakelingen/i3_s12_fa_uit_ha.png",
     uitleg: "Er kan nooit tegelijk Ca = 1 en Cb = 1 zijn, daarom volstaat een OR. Uit je eigen nota's: Uit je vragenlijst ('teken een volledige opteller'). Achtergrond bij deze slide: In formules: S = A ⊕ B ⊕ Cn-1 en Cn = A.B + Cn-1.(A ⊕ B). Slide 13 is dezelfde schakeling als slide 12, maar met de halve opstellers 'uitgepakt' in XOR- en AND-poorten." },
@@ -74,8 +84,10 @@ const kaarten_IT_deel1_les3 = [
     uitleg: "Dit is vraag 4b van het voorbeeldexamen. Snelle manier: tel het aantal enen bij de ingangen (1 + 0 + 0 = 1 = binair 01) → Carry out = 0, Sum = 1. Via de poorten: eerste XOR (1,0) = 1, tweede XOR (1, carry in 0) = 1 = Sum; eerste AND (1,0) = 0, tweede AND (1,0) = 0, OR (0,0) = 0 = Carry out." },
   { v: "In deze optelschakeling is Carry in = 1, A = 1 en B = 1. Wat zijn Sum en Carry out?", a: "Sum = 1 en Carry out = 1", o: "Volledige opteller: schakelingen", img: "afbeeldingen/ITdeel1les3_rekenschakelingen/i3_s13_fa_poorten.png",
     uitleg: "Drie enen: 1 + 1 + 1 = 3 = binair 11 → Carry out = 1, Sum = 1. Via de poorten: eerste XOR (1,1) = 0; tweede XOR (0,1) = 1 = Sum. Eerste AND (1,1) = 1, dus de OR geeft zeker 1 = Carry out." },
-  { v: "Wat is het voordeel van een seriële volledige opteller tegenover een parallelle volledige opteller?", a: "Een seriële opteller heeft maar één full adder nodig (de bits worden één voor één opgeteld, de carry wordt bewaard voor de volgende stap): minder poorten, dus goedkoper en kleiner. Nadeel: trager.", o: "Volledige opteller: schakelingen",
+  { v: "Wat is het voordeel van een seriële volledige opteller tegenover een parallelle volledige opteller?", a: "Een seriële opteller heeft maar één full adder nodig (de bits worden één voor één opgeteld, de carry wordt bewaard voor de volgende stap): minder poorten, dus goedkoper en kleiner. Nadeel: trager.", o: "Volledige opteller: schakelingen", examen: true,
     uitleg: "Deze vraag staat op het voorbeeldexamen (vraag 4c) maar niet op de slides: vraag het eventueel na bij je lector. Een parallelle opteller heeft per bit een full adder (8 voor 8 bits), die allemaal tegelijk werken: sneller, maar meer poorten. Zo zie je opnieuw de afweging van slide 16: prijs tegenover snelheid." },
+  { v: "Gegeven deze volledige opteller. Wat zijn de uitgangen S en Cn als Cn-1 = 0, A = 1 en B = 0?", a: "S = 1 en Cn = 0.", o: "Volledige opteller: schakelingen", examen: true, img: "afbeeldingen/ITexamen/ex_full_adder.png",
+    uitleg: "Volg de schakeling:\n1. Eerste XOR: A XOR B = 1 XOR 0 = 1.\n2. Tweede XOR: 1 XOR Cn-1 = 1 XOR 0 = 1, dus S = 1.\n3. Onderste NAND: NOT(A AND B) = NOT(0) = 1.\n4. Middelste NAND: NOT(1 AND Cn-1) = NOT(0) = 1.\n5. Laatste NAND: NOT(1 AND 1) = 0, dus Cn = 0.\n\nControle: 1 + 0 + 0 = 1, binair 01: S = 1, geen carry." },
   // ===== Van waarheidstabel naar schakeling: S en Cn =====
   { v: "Hoe ga je van een waarheidstabel naar een schakeling?", a: "1. Zoek de rijen waar de uitgang 1 is.\n2. Maak per rij een AND-term van alle ingangen; een ingang die 0 is krijgt een streep (NOT).\n3. Verbind alle termen met + (OR).", o: "Van waarheidstabel naar schakeling: S en Cn",
     uitleg: "Elke term wordt een AND-poort (met NOT-poorten waar een streep staat); alle AND-uitgangen gaan naar één OR-poort. Daarna kan je vereenvoudigen. Achtergrond bij deze slide: Werkwijze: (1) zoek de rijen waar de uitgang 1 is; (2) maak per rij een AND-term van alle ingangen, met een streep op elke ingang die 0 is; (3) verbind de termen met + (OR). LET OP: de tweede term van S op de slide ('ABCn-1') is fout. Rij 1 0 0 geeft A.B̄.C̄n-1. Juist: S = Ā.B.C̄n-1 + A.B̄.C̄n-1 + Ā.B̄.Cn-1 + A.B.Cn-1. De formule voor Cn klopt (nagerekend)." },

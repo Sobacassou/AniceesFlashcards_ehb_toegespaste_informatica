@@ -27,6 +27,8 @@ const kaarten_IT_deel5_les2 = [
   { v: "Vul 1 tot 4 aan: de keuken tegenover de computer.", a: "1 = het programma (het recept)\n2 = de CPU (de kok)\n3 = de invoer, de data (de ingrediënten)\n4 = het proces (het koken zelf)", o: "Wat is een proces?", img: "afbeeldingen/ITdeel5les2_processen/v2_s04_keuken_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les2_processen/v2_s04_keuken.png",
     uitleg: "Het belangrijkste inzicht: een programma is iets passiefs (een recept op papier); een proces is de activiteit, met een begin en een einde." },
   { v: "Wat is in de vergelijking met de keuken het proces?", a: "Het koken zelf: de activiteit, met een begin en een einde.", o: "Wat is een proces?", img: "afbeeldingen/ITdeel5les2_processen/v2_s04_keuken_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les2_processen/v2_s04_keuken.png" },
+  { v: "Bij de vergelijking met koken (een kok bakt een taart volgens een recept met ingrediënten): wat komt het best overeen met de programmatuur (het programma)?\na) De kok\nb) Het recept\nc) De ingrediënten\nd) Het koken zelf\ne) De taart", a: "b) Het recept.", o: "Wat is een proces?", examen: true, img: "afbeeldingen/ITdeel5les2_processen/v2_s04_keuken.png",
+    uitleg: "Programma = het recept (passief, op papier).\nCPU = de kok.\nInvoer, data = de ingrediënten.\nProces = het koken zelf (de activiteit)." },
   // ===== Hoe ontstaat een proces? =====
   { v: "Welke 4 gebeurtenissen kunnen een proces doen ontstaan?", a: "1. Het systeem start op (met o.a. daemons)\n2. Een ander proces doet een process-creation system call (fork)\n3. Een user request: de gebruiker start een programma\n4. Een batch job start", o: "Hoe ontstaat een proces?" },
   { v: "Wat is een daemon? Geef het voorbeeld.", a: "Een proces dat op de achtergrond draait.\nBv. een printservice.", o: "Hoe ontstaat een proces?",
@@ -53,6 +55,10 @@ const kaarten_IT_deel5_les2 = [
   { v: "Lees het schema: wat betekent elke overgang 1 tot 4?", a: "1 = het proces wacht op input (running naar blocked)\n2 = de scheduler stopt de keuze van een proces (running naar ready)\n3 = de scheduler kiest een ander proces (ready naar running)\n4 = de input is er, het proces is klaar om verder te gaan (blocked naar ready)", o: "De drie process states", img: "afbeeldingen/ITdeel5les2_processen/v2_s08_states.png" },
   { v: "Lees het schema: waar gaat een blocked proces naartoe als zijn input er is: naar running of naar ready?", a: "Naar ready (overgang 4).", o: "De drie process states", img: "afbeeldingen/ITdeel5les2_processen/v2_s08_states.png",
     uitleg: "Er is geen pijl van blocked rechtstreeks naar running: het proces moet eerst op zijn beurt wachten." },
+  { v: "Welke overgang tussen de process states running, blocked en ready is niet mogelijk?\na) Van running naar ready\nb) Van ready naar running\nc) Van blocked naar running\nd) Van running naar blocked\ne) Van blocked naar ready", a: "c) Van blocked naar running.", o: "De drie process states", examen: true, img: "afbeeldingen/ITdeel5les2_processen/v2_s08_states.png",
+    uitleg: "Als de input er is, gaat een blocked proces eerst naar ready (overgang 4). Pas als de scheduler het kiest, wordt het running." },
+  { v: "Welke overgang gebeurt als de scheduler een ander proces kiest?\na) Running naar blocked\nb) Running naar ready\nc) Blocked naar ready\nd) Blocked naar running", a: "b) Running naar ready (overgang 2).", o: "De drie process states", examen: true,
+    uitleg: "Het proces kan nog lopen, maar moet wachten op zijn volgende beurt." },
   // ===== De process table =====
   { v: "Wat bevat de process table per proces?", a: "Eén rij met meta-data.", o: "De process table" },
   { v: "Waarvoor dient de informatie in de process table?", a: "Alles wat het OS nodig heeft om een proces te stoppen en later verder te laten lopen.", o: "De process table" },
@@ -66,6 +72,8 @@ const kaarten_IT_deel5_les2 = [
   { v: "Wat is het grote verschil tussen threads en processen?", a: "Alle threads van één proces delen dezelfde address space.", o: "Wat is een thread?" },
   { v: "Geef het voorbeeld van threads in een tekstverwerker.", a: "Eén thread leest het toetsenbord, één doet de spellingcontrole, één slaat op de achtergrond op.", o: "Wat is een thread?" },
   { v: "Welke OS'en ondersteunen threads?", a: "Elk huidig OS.", o: "Wat is een thread?" },
+  { v: "Juist of fout? Threads hebben, in tegenstelling tot processen, elk een eigen address space.", a: "Fout.", o: "Wat is een thread?", examen: true,
+    uitleg: "Het is omgekeerd: elk proces heeft een eigen address space. Alle threads van één proces delen dezelfde address space (code, data, heap). Elke thread heeft wel een eigen stack, program counter en registers." },
   // ===== Wat threads delen =====
   { v: "Benoem 1 tot 8 op het schema van threads in een proces.", a: "1 = één proces, één address space\n2 = Code\n3 = Data\n4 = Heap\n5 = gedeeld door alle threads\n6 = program counter, registers\n7 = stack, eigen blokken\n8 = voor elke thread apart", o: "Wat threads delen", img: "afbeeldingen/ITdeel5les2_processen/v2_s11_threads_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les2_processen/v2_s11_threads.png" },
   { v: "Wat delen alle threads van een proces?", a: "Code, data, heap, open files.", o: "Wat threads delen", img: "afbeeldingen/ITdeel5les2_processen/v2_s11_threads_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les2_processen/v2_s11_threads.png" },
@@ -80,6 +88,8 @@ const kaarten_IT_deel5_les2 = [
   { v: "Waarom is er geen bescherming tussen threads, en wat is het risico?", a: "Ze zijn bedoeld om samen te werken, niet om elkaar te beconcurreren.\nMaar een fout in één thread kan het hele proces doen crashen.", o: "Eigenschappen van een thread" },
   { v: "Welke states heeft een thread?", a: "Dezelfde als een proces: running, ready, blocked.", o: "Eigenschappen van een thread" },
   { v: "Wie beslist wanneer een thread de CPU afgeeft?", a: "Een thread kan zelf de CPU afgeven (yield), maar meestal beslist de scheduler van het OS.", o: "Eigenschappen van een thread" },
+  { v: "Juist of fout? Het OS beschermt de threads van één proces tegen elkaar.", a: "Fout.", o: "Eigenschappen van een thread", examen: true,
+    uitleg: "Elke thread kan al het geheugen van het proces lezen en schrijven. Een fout in één thread kan het hele proces doen crashen." },
   // ===== Proces tegenover thread =====
   { v: "Vul 1 tot 5 aan voor een proces.", a: "1 = een eigen address space\n2 = het OS schermt processen van elkaar af\n3 = eigen stack en registers\n4 = trager aan te maken: nieuwe address space\n5 = running, ready, blocked", o: "Proces tegenover thread", img: "afbeeldingen/ITdeel5les2_processen/v2_s14_proces_thread_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les2_processen/v2_s14_proces_thread.png" },
   { v: "Vul 1 tot 5 aan voor een thread.", a: "1 = gedeeld met de andere threads\n2 = geen bescherming, binnen één proces\n3 = eigen stack en registers\n4 = sneller aan te maken\n5 = dezelfde states", o: "Proces tegenover thread", img: "afbeeldingen/ITdeel5les2_processen/v2_s14_proces_thread_vraag2.png", imgAntwoord: "afbeeldingen/ITdeel5les2_processen/v2_s14_proces_thread.png" },
@@ -111,6 +121,8 @@ const kaarten_IT_deel5_les2 = [
   { v: "Waarom zijn race conditions zeer moeilijk te debuggen?", a: "Geen error\nNiet reproduceerbaar\nKomen maar zelden voor", o: "Het gevaar van race conditions" },
   { v: "Wat zijn de gevolgen van race conditions volgens de cursus?", a: "Verloren files, verkeerde saldi, dubbel verkochte tickets.", o: "Het gevaar van race conditions" },
   { v: "Moet je race conditions achteraf opsporen of voorkomen?", a: "Voorkomen, niet achteraf opsporen.", o: "Het gevaar van race conditions" },
+  { v: "Juist of fout? Een race condition geeft altijd een foutmelding.", a: "Fout.", o: "Het gevaar van race conditions", examen: true,
+    uitleg: "Dat is net het gevaar: geen error, niet reproduceerbaar en zeldzaam." },
   // ===== Critical region =====
   { v: "Wat is de critical region?", a: "Het deel van een proces dat gedeelde data gebruikt.", o: "Critical region" },
   { v: "Wat is de critical region bij de spooler en bij de bank?", a: "Spooler: in lezen en verhogen.\nBank: saldo lezen en schrijven.", o: "Critical region" },
@@ -131,6 +143,8 @@ const kaarten_IT_deel5_les2 = [
   { v: "Wat betekent het dat down en up atomic zijn?", a: "Lezen, wijzigen en eventueel naar ready gebeurt zonder onderbreking.", o: "Semaphores" },
   { v: "Waarom kan er rond de counter van een semaphore zelf geen race condition ontstaan?", a: "Omdat down en up atomic zijn.", o: "Semaphores" },
   { v: "Gebruikt men één semaphore of meerdere?", a: "Vaak meerdere tegelijk.", o: "Semaphores" },
+  { v: "Juist of fout? down en up op een semaphore zijn atomic.", a: "Juist.", o: "Semaphores", examen: true,
+    uitleg: "Lezen, wijzigen en eventueel naar ready gebeurt zonder onderbreking. Zo ontstaat er geen race condition rond de counter zelf." },
   // ===== Voorbeeld: de parking =====
   { v: "Welk soort semaphore is het bord met vrije plaatsen van een parking, en met welke beginwaarde?", a: "Een counting semaphore, beginwaarde 3.", o: "Voorbeeld: de parking" },
   { v: "Wat is bij de parking down en up, en wanneer wacht je?", a: "Inrijden = down (counter min 1).\nUitrijden = up (counter plus 1).\nStaat de counter op 0, dan wacht je aan de slagboom.", o: "Voorbeeld: de parking" },
@@ -142,6 +156,8 @@ const kaarten_IT_deel5_les2 = [
   { v: "Wat is bij de toiletsleutel de critical region?", a: "Het toilet.", o: "Voorbeeld: de toiletsleutel",
     uitleg: "Is de sleutel weg, dan wacht je aan de deur." },
   { v: "Hoe lost een mutex het probleem van de bankrekening op?", a: "Een mutex rond 'saldo lezen en schrijven': overschrijving 2 kan pas lezen als overschrijving 1 geschreven heeft. Het saldo wordt 180, zoals het hoort.", o: "Voorbeeld: de toiletsleutel" },
+  { v: "Juist of fout? Een mutex is een integer semafoor die ervoor moet zorgen dat er mutual exclusion is op de critical region.", a: "Fout.", o: "Voorbeeld: de toiletsleutel", examen: true,
+    uitleg: "Een mutex is een binaire semaphore (0 of 1), geen integer (counting) semaphore. Het doel klopt wel: één tegelijk in de critical region." },
   // ===== Producer-consumer =====
   { v: "Wat doen de producer en de consumer?", a: "De producer zet items in een buffer, de consumer haalt ze eruit.", o: "Producer-consumer" },
   { v: "Wanneer moet de producer wachten, en wanneer de consumer?", a: "Producer: als de buffer vol is.\nConsumer: als de buffer leeg is.", o: "Producer-consumer" },
@@ -193,6 +209,8 @@ const kaarten_IT_deel5_les2 = [
   { v: "Bereken de turnaround time per job bij shortest job first (A = 8, B, C, D = 4 min). Vul 6 tot 10 aan.", a: "6 = A: 12 + 8 = 20\n7 = B: 4\n8 = C: 4 + 4 = 8\n9 = D: 8 + 4 = 12\n10 = gemiddeld 11", o: "Zelfde jobs, ander resultaat", img: "afbeeldingen/ITdeel5les2_processen/v2_s33_turnaround_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les2_processen/v2_s33_turnaround.png",
     uitleg: "(4 + 8 + 12 + 20) / 4 = 44 / 4 = 11 minuten." },
   { v: "Waarom geeft shortest job first een kortere gemiddelde turnaround time?", a: "De korte jobs moeten niet wachten achter de lange job A; enkel A wacht langer.", o: "Zelfde jobs, ander resultaat" },
+  { v: "Drie jobs komen tegelijk aan: A = 6, B = 2 en C = 4 minuten. Bereken de gemiddelde turnaround time bij first come, first served (volgorde A, B, C) en bij shortest job first.", a: "FCFS: 8,67 min.\nSJF: 6,67 min.", o: "Zelfde jobs, ander resultaat", examen: true,
+    uitleg: "FCFS: A 6, B 6 + 2 = 8, C 8 + 4 = 12 → (6 + 8 + 12) / 3 = 26 / 3 ≈ 8,67.\nSJF: B 2, C 2 + 4 = 6, A 6 + 6 = 12 → (2 + 6 + 12) / 3 = 20 / 3 ≈ 6,67." },
   // ===== Interactief: round robin =====
   { v: "Hoe werkt round robin, en is het P of NP?", a: "Elk proces mag om beurten een vast tijdsinterval (quantum) lopen. P.", o: "Interactief: round robin" },
   { v: "Benoem 1 tot 5 op het schema van round robin.", a: "1 = CPU\n2 = nu: A\n3 = volgende (B)\n4 = achteraan (A)\n5 = quantum op: A sluit achteraan aan", o: "Interactief: round robin", img: "afbeeldingen/ITdeel5les2_processen/v2_s34_round_robin_vraag.png", imgAntwoord: "afbeeldingen/ITdeel5les2_processen/v2_s34_round_robin.png",
@@ -205,6 +223,8 @@ const kaarten_IT_deel5_les2 = [
   { v: "Hoe lang is een quantum klassiek?", a: "Tussen 20 en 50 msec.", o: "Hoe lang is een quantum?" },
   { v: "Wat doet Linux sinds 2007 met het quantum?", a: "Linux werkt zonder vast quantum.", o: "Hoe lang is een quantum?" },
   { v: "Hoeveel tijd gaat verloren als een context switch 1 msec duurt en het quantum 4 msec?", a: "1 op 5 msec: 20%.", o: "Hoe lang is een quantum?", extra: true },
+  { v: "Wat is het gevolg van een te kort quantum bij round robin?\na) Een trage reactie\nb) Veel tijd verloren aan wisselen (context switches)\nc) Processen raken blocked\nd) Geen gevolg", a: "b) Veel tijd verloren aan context switches.", o: "Hoe lang is een quantum?", examen: true,
+    uitleg: "Een te lang quantum geeft een tragere reactie voor de gebruiker." },
   // ===== Interactief: prioriteiten =====
   { v: "Hoe werkt priority scheduling, en is het P of NP?", a: "Het proces met de hoogste prioriteit eerst. P.", o: "Interactief: prioriteiten" },
   { v: "Hoe voorkom je dat een proces met hoge prioriteit eeuwig blijft lopen?", a: "Via een quantum, of door de prioriteit te verlagen naargelang het loopt.", o: "Interactief: prioriteiten" },
@@ -226,6 +246,8 @@ const kaarten_IT_deel5_les2 = [
   { v: "Vul 1 tot 8 aan: welk scheduling-algoritme hoort bij elke rij?", a: "1 = first come, first served\n2 = shortest job first\n3 = shortest remaining time next\n4 = round robin\n5 = priority scheduling\n6 = guaranteed scheduling\n7 = lottery scheduling\n8 = fair share scheduling", o: "De algoritmen op een rij", img: "afbeeldingen/ITdeel5les2_processen/v2_s39_algoritmen_vraag3.png", imgAntwoord: "afbeeldingen/ITdeel5les2_processen/v2_s39_algoritmen.png" },
   { v: "Welke scheduling-algoritmen zijn NP?", a: "Enkel first come, first served en shortest job first (beide batch).", o: "De algoritmen op een rij",
     uitleg: "Alle interactieve algoritmen zijn P." },
+  { v: "Zet een kruisje: preemptive of non-preemptive?\n• First come, first served\n• Round robin\n• Shortest job first\n• Priority scheduling\n• Lottery scheduling", a: "Non-preemptive: first come, first served en shortest job first.\nPreemptive: round robin, priority scheduling, lottery scheduling.", o: "De algoritmen op een rij", examen: true, tabel: [["", "Preemptive", "Non-preemptive"], ["First come, first served", "", "X"], ["Round robin", "X", ""], ["Shortest job first", "", "X"], ["Priority scheduling", "X", ""], ["Lottery scheduling", "X", ""]],
+    uitleg: "Non-preemptive: een job loopt tot ze klaar is of blokkeert.\nPreemptive: de scheduler onderbreekt (na een quantum, bij een hogere prioriteit of een nieuwe trekking)." },
 ];
 
 kaarten_IT_deel5_les2.structuur = [
