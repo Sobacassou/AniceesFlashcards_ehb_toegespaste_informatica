@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anicée's Flashcards !</title>
-<link rel="stylesheet" href="style.css?v=234">
+<link rel="stylesheet" href="style.css?v=235">
 </head>
 <body>
 
@@ -40,6 +40,11 @@
           <label class="opties" data-uitleg="Alleen de blauwe kaarten: oefeningen waarbij je zelf iets oplost of schrijft."><input type="checkbox" name="oefKeuze" value="enkel"> Enkel <span class="oef-woord">oefeningen</span></label>
           <label class="opties" data-uitleg="Alleen de kaarten met een ster. Een ster zet je met het sterretje rechtsboven op de kaart of met de toets S. Het getal tussen haakjes is hoeveel favorieten er in de aangevinkte hoofdstukken zitten."><input type="checkbox" name="oefKeuze" value="fav"> <span>Enkel <span class="fav-woord"><svg class="mini-ster" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9z"/></svg> favorieten</span> <span id="favAantal"></span></span></label>
           <label class="opties" id="examenOptie" data-uitleg="Alleen de roze kaarten: mogelijke examenvragen. Het getal tussen haakjes is hoeveel examenvragen er in de aangevinkte hoofdstukken zitten. Deze keuze zie je enkel bij een vak met examenvragen."><input type="checkbox" name="oefKeuze" value="examen"> <span>Enkel <span class="ex-woord">examen</span> <span id="exAantal"></span></span></label>
+        </div>
+        <div class="filter">
+          <div class="filter-titel">Hoeveel kaarten?</div>
+          <label class="opties" data-uitleg="Je krijgt 20 willekeurige kaarten uit de hoofdstukken en keuzes die je aanvinkte, in de volgorde van de cursus. Ook met de knop Leitnerbak: dan 20 van de kaarten die vandaag aan de beurt zijn. Schudden en foute kaarten herhalen staan dan uit. Zijn er minder kaarten, dan krijg je ze allemaal."><input type="checkbox" name="aantalKeuze" value="20"> Oefen <span class="groen">20</span> kaarten</label>
+          <label class="opties" data-uitleg="Je krijgt 50 willekeurige kaarten uit de hoofdstukken en keuzes die je aanvinkte, in de volgorde van de cursus. Ook met de knop Leitnerbak: dan 50 van de kaarten die vandaag aan de beurt zijn. Schudden en foute kaarten herhalen staan dan uit. Zijn er minder kaarten, dan krijg je ze allemaal."><input type="checkbox" name="aantalKeuze" value="50"> Oefen <span class="groen">50</span> kaarten</label>
         </div>
         <label class="opties" data-uitleg="De kaarten komen in een willekeurige volgorde. Niet aangevinkt: in de volgorde van de cursus."><input type="checkbox" id="schudden"> Kaarten schudden</label>
         <label class="opties lang" data-uitleg="Een kaart die je fout hebt, komt na 8 kaarten terug (herhaling). Heb je ze dan juist, dan komt ze nog één keer na 16 kaarten (controle); fout, dan nog eens na 8 kaarten. Je ziet een foute kaart hoogstens 3 keer: is ze de 3de keer nog fout, dan gaat ze in vlammen op en zit ze in je Leitnerbak."><input type="checkbox" id="herhalen"> <span><span class="rood">Foute</span> kaarten <span class="rood">herhalen</span> tijdens het oefenen</span></label>
@@ -127,38 +132,38 @@
 <!-- vergrote tekening (klik of Esc om te sluiten) -->
   <div class="groot-fig" id="grootFig" onclick="sluitGroot()"><img id="grootImg" alt=""></div>
 
-  <script src="flashcards_WEBles1_htmlbasis.js?v=234"></script>
-  <script src="flashcards_WEBles2_htmlmedia.js?v=234"></script>
-<script src="flashcards_WEBles2_oefeningen.js?v=234"></script>
-<script src="flashcards_WEB_zelftesten.js?v=234"></script>
-  <script src="flashcards_WEBles3_cssbasis.js?v=234"></script>
-  <script src="flashcards_WEBles3_oefeningen.js?v=234"></script>
-  <script src="flashcards_WEBles4_boxmodel.js?v=234"></script>
-  <script src="flashcards_WEBles5_layout.js?v=234"></script>
-  <script src="flashcards_WEBles5_oefeningen.js?v=234"></script>
-  <script src="flashcards_ITdeel1les1_talstelsels.js?v=234"></script>
-<script src="flashcards_ITdeel1les2_logischepoorten.js?v=234"></script>
-<script src="flashcards_ITdeel1les3_rekenschakelingen.js?v=234"></script>
-<script src="flashcards_ITdeel2les1_computerarchitectuur.js?v=234"></script>
-<script src="flashcards_ITdeel2les2_werkgeheugen.js?v=234"></script>
-<script src="flashcards_ITdeel2les3_processoren.js?v=234"></script>
-<script src="flashcards_ITdeel2les4_chipsets.js?v=234"></script>
-<script src="flashcards_ITdeel2les5_magnetisch.js?v=234"></script>
-<script src="flashcards_ITdeel2les6_optisch.js?v=234"></script>
-<script src="flashcards_ITdeel2les7_poorten.js?v=234"></script>
-<script src="flashcards_ITdeel2les8_randapparatuur.js?v=234"></script>
-<script src="flashcards_ITdeel3les1_software.js?v=234"></script>
-<script src="flashcards_ITdeel5les1_introductie.js?v=234"></script>
-<script src="flashcards_ITdeel5les2_processen.js?v=234"></script>
-<script src="flashcards_ITdeel5les3_geheugen.js?v=234"></script>
-<script src="flashcards_DesktopOS_linux_intro.js?v=234"></script>
-<script src="flashcards_DesktopOS_linux_wc1.js?v=234"></script>
-<script src="flashcards_DesktopOS_linux_wc2.js?v=234"></script>
-<script src="flashcards_DesktopOS_linux_wc3.js?v=234"></script>
-<script src="flashcards_DesktopOS_windows_wc1.js?v=234"></script>
-<script src="flashcards_DesktopOS_windows_wc2.js?v=234"></script>
-<script src="flashcards_DesktopOS_windows_wc3.js?v=234"></script>
-<script src="flashcards_NET_h1_networkingtoday.js?v=234"></script>
-<script src="app.js?v=234"></script>
+  <script src="flashcards_WEBles1_htmlbasis.js?v=235"></script>
+  <script src="flashcards_WEBles2_htmlmedia.js?v=235"></script>
+<script src="flashcards_WEBles2_oefeningen.js?v=235"></script>
+<script src="flashcards_WEB_zelftesten.js?v=235"></script>
+  <script src="flashcards_WEBles3_cssbasis.js?v=235"></script>
+  <script src="flashcards_WEBles3_oefeningen.js?v=235"></script>
+  <script src="flashcards_WEBles4_boxmodel.js?v=235"></script>
+  <script src="flashcards_WEBles5_layout.js?v=235"></script>
+  <script src="flashcards_WEBles5_oefeningen.js?v=235"></script>
+  <script src="flashcards_ITdeel1les1_talstelsels.js?v=235"></script>
+<script src="flashcards_ITdeel1les2_logischepoorten.js?v=235"></script>
+<script src="flashcards_ITdeel1les3_rekenschakelingen.js?v=235"></script>
+<script src="flashcards_ITdeel2les1_computerarchitectuur.js?v=235"></script>
+<script src="flashcards_ITdeel2les2_werkgeheugen.js?v=235"></script>
+<script src="flashcards_ITdeel2les3_processoren.js?v=235"></script>
+<script src="flashcards_ITdeel2les4_chipsets.js?v=235"></script>
+<script src="flashcards_ITdeel2les5_magnetisch.js?v=235"></script>
+<script src="flashcards_ITdeel2les6_optisch.js?v=235"></script>
+<script src="flashcards_ITdeel2les7_poorten.js?v=235"></script>
+<script src="flashcards_ITdeel2les8_randapparatuur.js?v=235"></script>
+<script src="flashcards_ITdeel3les1_software.js?v=235"></script>
+<script src="flashcards_ITdeel5les1_introductie.js?v=235"></script>
+<script src="flashcards_ITdeel5les2_processen.js?v=235"></script>
+<script src="flashcards_ITdeel5les3_geheugen.js?v=235"></script>
+<script src="flashcards_DesktopOS_linux_intro.js?v=235"></script>
+<script src="flashcards_DesktopOS_linux_wc1.js?v=235"></script>
+<script src="flashcards_DesktopOS_linux_wc2.js?v=235"></script>
+<script src="flashcards_DesktopOS_linux_wc3.js?v=235"></script>
+<script src="flashcards_DesktopOS_windows_wc1.js?v=235"></script>
+<script src="flashcards_DesktopOS_windows_wc2.js?v=235"></script>
+<script src="flashcards_DesktopOS_windows_wc3.js?v=235"></script>
+<script src="flashcards_NET_h1_networkingtoday.js?v=235"></script>
+<script src="app.js?v=235"></script>
 </body>
 </html>

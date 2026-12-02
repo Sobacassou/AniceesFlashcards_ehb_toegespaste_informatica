@@ -125,7 +125,12 @@ let leitner = laad("leitner", null);
 let lbSessie = false;   // true = deze ronde is een ronde van de Leitnerbak
 // foute kaarten herhalen? Nooit in een ronde van de Leitnerbak, ook niet als het vinkje na herladen weer aan staat
 function herhalenAan() {
-  return !lbSessie && document.getElementById("herhalen").checked;
+  return !lbSessie && !gekozenAantal() && document.getElementById("herhalen").checked;
+}
+// "Oefen 20 kaarten" / "Oefen 50 kaarten": 0 = niets gekozen (alle kaarten)
+function gekozenAantal() {
+  const c = document.querySelector('input[name="aantalKeuze"]:checked');
+  return c ? Number(c.value) : 0;
 }
 function vandaagStr() {
   const d = new Date();
@@ -429,6 +434,7 @@ function kiesVak(vak) {
   terug.textContent = `${aantalWeg} weggegooide kaart${aantalWeg === 1 ? "" : "en"} bekijken`;
   telFavorieten();
   telLeitner();
+  pasAantalToe();
 
   toonScherm("schermHoofdstuk");
 }
@@ -639,7 +645,7 @@ function startLeitner() {
   const lb = document.getElementById("leitnerAan");
   lb.checked = true; zetLeitnerModus(true);
   try { startOefenen(); }
-  finally { lb.checked = false; zetLeitnerModus(false); }
+  finally { lb.checked = false; zetLeitnerModus(false); pasAantalToe(); }
 }
 function telLeitner() {
   const el = document.getElementById("lbInfo");
@@ -942,8 +948,15 @@ function startOefenen(kaarten) {
     if (oefKeuze === "examen") kaarten = kaarten.filter(k => k.examen === true);
     if (kaarten.length === 0) { melding(oefKeuze === "enkel" ? "Er zijn geen oefeningen in deze hoofdstukken." : oefKeuze === "examen" ? "Er zijn geen examenvragen in deze hoofdstukken." : "Er zijn geen kaarten van die soort in deze hoofdstukken."); return; }
   }
+  // "Oefen 20/50 kaarten": willekeurig 20 of 50 kaarten uit wat overblijft, maar in de volgorde van de cursus
+  const aantal = gewoneStart ? gekozenAantal() : 0;
+  const minder = aantal && kaarten.length < aantal ? kaarten.length : 0;
+  if (aantal && kaarten.length > aantal) {
+    const kies = new Set(schud(kaarten.map((_, i) => i)).slice(0, aantal));
+    kaarten = kaarten.filter((_, i) => kies.has(i));
+  }
   stapel = [...kaarten];
-  const geschud = document.getElementById("schudden").checked;
+  const geschud = !aantal && document.getElementById("schudden").checked;
   document.getElementById("schudden").checked = false;   // schudden geldt enkel voor deze ronde
   if (geschud) schud(stapel);
   index = 0;
@@ -956,10 +969,11 @@ function startOefenen(kaarten) {
   aantalBeantwoord = 0;
   konijnTegoed = false;
   // niet geschud? dan ga je verder waar je de vorige keer gebleven was
-  hervatbaar = gewoneStart && !geschud && !lbSessie && ((document.querySelector('input[name="oefKeuze"]:checked') || {}).value) !== "fav";   // favorieten en Leitnerbak: altijd van het begin
+  hervatbaar = gewoneStart && !geschud && !lbSessie && !aantal && ((document.querySelector('input[name="oefKeuze"]:checked') || {}).value) !== "fav";   // favorieten en Leitnerbak: altijd van het begin
   if (hervatbaar) index = hervatIndex();
   toonScherm("schermOefenen");
   toonKaart();
+  if (minder) melding(`Er ${minder === 1 ? "is maar 1 kaart: je oefent ze" : "zijn maar " + minder + " kaarten: je oefent ze alle " + minder}.`);
 }
 
 /* Telt je laatste antwoord per kaart (over al je sessies), voor de gekozen hoofdstukken.
@@ -2567,6 +2581,29 @@ document.addEventListener("keydown", e => {
 toonVakken();
 herstelSessie();
 
+/* "Oefen 20 / 50 kaarten": hoogstens één van de twee aan (allebei uit = alle kaarten).
+   Aan: "Kaarten schudden" en "Foute kaarten herhalen" staan uit en zijn grijs.
+   Weer uit: herhalen staat terug zoals je het in deze sessie gekozen had (schudden geldt toch maar één ronde).
+   De keuze blijft bewaard zolang dit tabblad open is (sessionStorage "aantal"). */
+function pasAantalToe() {
+  const aan = gekozenAantal() > 0;
+  if (vinkjesVoorLb !== null) return;   // tijdens het starten van de Leitnerbak niets veranderen
+  const schudden = document.getElementById("schudden"), herhalen = document.getElementById("herhalen");
+  if (aan) { schudden.checked = false; herhalen.checked = false; }
+  else if (herhalen.disabled) { try { herhalen.checked = sessionStorage.getItem("herhalen") !== "nee"; } catch (e) { herhalen.checked = true; } }
+  [schudden, herhalen].forEach(el => { el.disabled = aan; el.closest("label").classList.toggle("grijs", aan); });
+}
+document.querySelectorAll('input[name="aantalKeuze"]').forEach(c => c.addEventListener("change", () => {
+  document.querySelectorAll('input[name="aantalKeuze"]').forEach(x => { if (x !== c) x.checked = false; });
+  try { sessionStorage.setItem("aantal", c.checked ? c.value : ""); } catch (e) {}
+  pasAantalToe();
+}));
+const herstelAantal = () => {
+  let w = ""; try { w = sessionStorage.getItem("aantal") || ""; } catch (e) {}
+  document.querySelectorAll('input[name="aantalKeuze"]').forEach(x => { x.checked = (x.value === w); });
+  pasAantalToe();
+};
+
 /* aangevinkte hoofdstukken bewaren; schudden staat altijd uit als je de app opent (geldt enkel voor één ronde) */
 document.getElementById("hoofdstukLijst").addEventListener("change", () => {
   const vakjes = [...document.querySelectorAll("#hoofdstukLijst input")];
@@ -2588,7 +2625,8 @@ document.getElementById("alles").addEventListener("change", () => setTimeout(() 
   herhalen.addEventListener("change", () => {
     if (vinkjesVoorLb === null) try { sessionStorage.setItem("herhalen", herhalen.checked ? "ja" : "nee"); } catch (e) {}
   });
-  window.addEventListener("pageshow", () => { herhalen.checked = sessieKeuze(); });   // ook als de browser bij herladen oude vinkjes terugzet
+  window.addEventListener("pageshow", () => { herhalen.checked = sessieKeuze(); herstelAantal(); });   // ook als de browser bij herladen oude vinkjes terugzet
+  herstelAantal();
 })();
 
 // scherm groter/kleiner gemaakt: kaarthoogte opnieuw berekenen
